@@ -15,6 +15,8 @@ export interface ToolDef {
   hint: string;
   /** Skip this tool in the left rail (it lives elsewhere, e.g. eyedropper in the palette). */
   hidden?: boolean;
+  /** Lives in the "Shapes" flyout off the rail instead of as its own rail button. */
+  shapeDrawer?: boolean;
 }
 
 const STROKE = 'stroke="#33304a"';
@@ -114,6 +116,15 @@ export const TOOL_DEFS: ToolDef[] = [
   },
 ];
 
+/** Shape tools that live in the "Shapes" flyout, not the rail (everything but Box & Circle). */
+export const SHAPE_DRAWER = new Set(['line', 'star', 'pentagon', 'hexagon', 'octagon', 'star6', 'star7']);
+for (const def of TOOL_DEFS) {
+  if (SHAPE_DRAWER.has(def.name)) {
+    def.hidden = true;
+    def.shapeDrawer = true;
+  }
+}
+
 interface ActivatableTool {
   activate(): void;
 }
@@ -152,6 +163,19 @@ export function setActiveTool(name: string): void {
   document.querySelectorAll<HTMLElement>('#tools .tool').forEach((b) => {
     b.classList.toggle('sel', b.dataset.t === name);
   });
+
+  // The "Shapes" rail button stands in for the whole flyout: highlight it and show the
+  // active shape's icon when one of the drawer shapes is selected.
+  const shapesBtn = document.getElementById('shapesDrawerBtn');
+  if (shapesBtn) {
+    const inDrawer = SHAPE_DRAWER.has(name);
+    shapesBtn.classList.toggle('sel', inDrawer);
+    if (inDrawer) {
+      const def = TOOL_DEFS.find((d) => d.name === name);
+      const svg = shapesBtn.querySelector('svg');
+      if (def && svg) svg.innerHTML = def.icon;
+    }
+  }
 
   setStatus(hintByName[name] ?? '');
 }

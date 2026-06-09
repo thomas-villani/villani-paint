@@ -66,6 +66,16 @@ button{font-family:inherit;cursor:pointer}
 .tool.sel svg *{stroke:#fff}
 .tool.sel svg .fillme{fill:#fff;stroke:#fff}
 
+/* "Shapes" flyout (extended shapes off the rail) */
+.shapesFlyout{
+  position:fixed; z-index:60; background:var(--panel);
+  border:2px solid var(--line); border-radius:18px; box-shadow:var(--shadow);
+  padding:8px; display:grid; grid-template-columns:1fr 1fr; gap:6px;
+  max-height:84vh; overflow:auto;
+}
+.shapesFlyout .tool{width:62px}
+.shapesFlyout[hidden]{display:none}
+
 /* canvas area */
 #canvasWrap{flex:1;position:relative;display:grid;place-items:center;padding:18px;min-width:0;overflow:hidden;background:
   radial-gradient(circle at 20% 20%, #f3f9ff, var(--sky));}

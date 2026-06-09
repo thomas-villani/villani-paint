@@ -28,6 +28,10 @@ Phil's first-test feedback (the real spec). Completion tracked here; details in 
 - [ ] Save as ".vif" for villani-image-format - need to ask for the name?
 - [ ] Add sweetalert for dialogs
 - [ ] A way to control threshold for flood fill?
+- [ ] Need rotate control
+
+- [ ] Way to zoom in canvas
+- [ ] How are we persisting the custom stamps and whatnot? Perhaps we can leverage localstorage more
 ---
 ## Completed
 
