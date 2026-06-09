@@ -1,0 +1,76 @@
+import paper from 'paper';
+import { contentLayer, state, setStatus, type ItemData } from '../app';
+import { pushHistory } from '../history';
+import { setSelection } from '../selection';
+import { floodMask } from '../bucket/floodfill';
+import { mooreTrace, dp } from '../bucket/trace';
+import { makeRectPts, type Pt } from '../geometry';
+
+/**
+ * The signature bucket: composite the scene → bounded flood fill from the click →
+ * trace the region boundary → simplify → emit a closed vector region. The raster is
+ * thrown away; you get back a grabbable object (design.md decision table).
+ */
+export function createBucketTool(): paper.Tool {
+  const tool = new paper.Tool();
+  tool.onMouseDown = (e: paper.ToolEvent) => fillAt(e.point);
+  return tool;
+}
+
+function fillAt(point: paper.Point): void {
+  const cv = document.getElementById('c') as HTMLCanvasElement;
+  const W = cv.width;
+  const H = cv.height;
+  const px = Math.round(point.x);
+  const py = Math.round(point.y);
+  if (px < 0 || py < 0 || px >= W || py >= H) return;
+
+  // Composite the current artwork over white (matches the prototype's fill basis).
+  paper.view.update();
+  const off = document.createElement('canvas');
+  off.width = W;
+  off.height = H;
+  const octx = off.getContext('2d')!;
+  octx.fillStyle = '#fff';
+  octx.fillRect(0, 0, W, H);
+  octx.drawImage(cv, 0, 0, W, H);
+  const data = octx.getImageData(0, 0, W, H).data;
+
+  const { mask, count } = floodMask(data, W, H, px, py);
+  if (count < 6) {
+    setStatus('Nothing to fill there — try inside a shape!');
+    return;
+  }
+
+  let contour: Pt[] = mooreTrace(mask, W, H);
+  if (contour.length < 4) {
+    let minx = W;
+    let miny = H;
+    let maxx = 0;
+    let maxy = 0;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        if (mask[y * W + x]) {
+          minx = Math.min(minx, x);
+          miny = Math.min(miny, y);
+          maxx = Math.max(maxx, x);
+          maxy = Math.max(maxy, y);
+        }
+      }
+    }
+    contour = makeRectPts(minx, miny, maxx - minx, maxy - miny);
+  } else {
+    contour = dp(contour, 1.6);
+  }
+
+  pushHistory();
+  contentLayer.activate();
+  const region = new paper.Path({
+    segments: contour.map((p) => [p.x, p.y]),
+    closed: true,
+    fillColor: new paper.Color(state.fillColor),
+  });
+  (region.data as ItemData).kind = 'fill';
+  setSelection([region]);
+  setStatus('Filled! You can still grab it and move it.');
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Villani Paint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="top">
+    <div class="brand">Villani Paint<small>draw • stamp • keep it</small></div>
+
+    <div class="grp" id="palette" title="Pick a color"></div>
+    <div class="grp" id="thickness" title="Line thickness"></div>
+
+    <div class="grp">
+      <button class="act ghost" id="undo" title="Undo">↶ Undo</button>
+      <button class="act ghost" id="redo" title="Redo">Redo ↷</button>
+    </div>
+
+    <div class="grp" id="arrange" title="Move forward / behind, group">
+      <button class="act ghost" id="toFront" title="Bring to front">⬆ Front</button>
+      <button class="act ghost" id="toBack" title="Send to back">⬇ Back</button>
+      <button class="act ghost" id="group" title="Group selected things">⬚ Group</button>
+      <button class="act ghost" id="ungroup" title="Ungroup">⬚▿ Ungroup</button>
+    </div>
+
+    <div class="grp">
+      <button class="act ghost" id="paste" title="Paste a picture you copied">📋 Paste</button>
+      <button class="act ghost" id="addImg" title="Add a picture from your computer">🖼️ Add picture</button>
+      <button class="act ghost" id="setBg" title="Make the picked picture the background">⬇ Background</button>
+    </div>
+
+    <div class="grp">
+      <button class="act" id="save" title="Save your picture to open later">💾 Save</button>
+      <button class="act ghost" id="open" title="Open a saved picture">📂 Open</button>
+      <button class="act" id="png" title="Save as a picture to print">🏁 Export PNG</button>
+      <button class="act ghost" id="svg" title="Save as an editable SVG">◇ SVG</button>
+    </div>
+
+    <button class="act warn" id="clear" title="Start over">🧹 Clear</button>
+    <input type="file" id="fileImg" accept="image/*" hidden>
+    <input type="file" id="fileOpen" accept=".pixie,application/json" hidden>
+  </div>
+
+  <div id="stage">
+    <div id="tools"></div>
+
+    <div id="canvasWrap">
+      <div id="board">
+        <canvas id="c" width="980" height="660" hidpi="off"></canvas>
+        <input id="textEdit" spellcheck="false">
+      </div>
+    </div>
+
+    <div id="drawer">
+      <h3>Stamp drawer</h3>
+      <p class="hint">Tap a stamp to drop it on your picture. Make your own with the button below.</p>
+      <div id="stampGrid"></div>
+      <button class="act saveStampBtn" id="saveStamp" title="Turn what you picked into a stamp">⭐ Save my stamp</button>
+      <div class="pill" id="status">Pick a tool and start!</div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

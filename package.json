@@ -1,0 +1,22 @@
+{
+  "name": "villani-paint",
+  "version": "0.1.0",
+  "description": "A vector-first art program for kids — everything you make stays grabbable.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "paper": "^0.12.18"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}
