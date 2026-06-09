@@ -10,35 +10,41 @@
 </head>
 <body>
   <div id="top">
-    <div class="brand">Villani Paint<small>draw • stamp • keep it</small></div>
+    <!-- Top row: identity + file actions, away from the canvas -->
+    <div class="bar bar-file">
+      <div class="brand">Villani Paint<small>draw • stamp • keep it</small></div>
 
-    <div class="grp" id="palette" title="Pick a color"></div>
-    <div class="grp" id="thickness" title="Line thickness"></div>
-
-    <div class="grp">
-      <button class="act ghost" id="undo" title="Undo">↶ Undo</button>
-      <button class="act ghost" id="redo" title="Redo">Redo ↷</button>
+      <div class="grp right" id="fileActions" title="Save, open, and export">
+        <button class="act" id="save" title="Save your picture to open later">💾 Save</button>
+        <button class="act ghost" id="open" title="Open a saved picture">📂 Open</button>
+        <button class="act" id="png" title="Save as a picture to print">🏁 PNG</button>
+        <button class="act ghost" id="svg" title="Save as an editable SVG">◇ SVG</button>
+        <button class="act warn" id="clear" title="Start over">🧹 Clear</button>
+      </div>
     </div>
 
-    <div class="grp" id="arrange" title="Move forward / behind, group">
-      <button class="act ghost" id="toFront" title="Bring to front">⬆ Front</button>
-      <button class="act ghost" id="toBack" title="Send to back">⬇ Back</button>
-      <button class="act ghost" id="group" title="Group selected things">⬚ Group</button>
-      <button class="act ghost" id="ungroup" title="Ungroup">⬚▿ Ungroup</button>
-    </div>
+    <!-- Making row: colors + tools, right next to the canvas -->
+    <div class="bar bar-make">
+      <div class="grp" id="palette" title="Pick a color"></div>
+      <div class="grp" id="thickness" title="Line thickness"></div>
 
-    <div class="grp">
-      <button class="act ghost" id="paste" title="Paste a picture you copied">📋 Paste</button>
-      <button class="act ghost" id="addImg" title="Add a picture from your computer">🖼️ Add picture</button>
-      <button class="act ghost" id="setBg" title="Make the picked picture the background">⬇ Background</button>
-    </div>
+      <div class="grp">
+        <button class="act ghost" id="undo" title="Undo">↶ Undo</button>
+        <button class="act ghost" id="redo" title="Redo">Redo ↷</button>
+      </div>
 
-    <div class="grp right" id="fileActions" title="Save, open, and export">
-      <button class="act" id="save" title="Save your picture to open later">💾 Save</button>
-      <button class="act ghost" id="open" title="Open a saved picture">📂 Open</button>
-      <button class="act" id="png" title="Save as a picture to print">🏁 PNG</button>
-      <button class="act ghost" id="svg" title="Save as an editable SVG">◇ SVG</button>
-      <button class="act warn" id="clear" title="Start over">🧹 Clear</button>
+      <div class="grp" id="arrange" title="Move forward / behind, group">
+        <button class="act ghost" id="toFront" title="Bring to front">⬆ Front</button>
+        <button class="act ghost" id="toBack" title="Send to back">⬇ Back</button>
+        <button class="act ghost" id="group" title="Group selected things">⬚ Group</button>
+        <button class="act ghost" id="ungroup" title="Ungroup">⬚▿ Ungroup</button>
+      </div>
+
+      <div class="grp">
+        <button class="act ghost" id="paste" title="Paste a picture you copied">📋 Paste</button>
+        <button class="act ghost" id="addImg" title="Add a picture from your computer">🖼️ Add picture</button>
+        <button class="act ghost" id="setBg" title="Make the picked picture the background">⬇ Background</button>
+      </div>
     </div>
 
     <input type="file" id="fileImg" accept="image/*" hidden>
