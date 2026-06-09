@@ -53,6 +53,8 @@ The real spec from his first test. Mostly landed; a few seams remain.
 - ✅ **Per-tool cursors** — `#board[data-cursor]` CSS (`src/style.css`, `setActiveTool`)
 - ✅ **Background affordance** — lock-as-background + free-to-edit toggle (`toggleBackground`)
 - ⬜ **Background hide/show** — `notes.md` #4 also wants *hide*; not implemented yet
+- ⬜ **More basic shapes** — pentagon, hexagon, octagon, n-pointed stars, etc. Generalize
+  the polygon maker (`makeStarPts` already takes a point count) and add toolbar entries
 - ⛔ **Fill should join the shape** (`notes.md` #3) — **deferred, highest-priority gap.**
   Today the bucket emits a standalone region. Want: after tracing, if the new region sits
   on/inside an existing closed path (and it isn't `background`), `unite()` with it (or
@@ -60,7 +62,7 @@ The real spec from his first test. Mostly landed; a few seams remain.
   `src/tools/bucket.ts`; Paper gives `Path.unite()`.
 
 **To close Milestone 1:** wire forward/backward z-order buttons, add background hide/show,
-and implement fill-joins-shape.
+add the extra shapes, and implement fill-joins-shape.
 
 ---
 
