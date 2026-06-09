@@ -2,7 +2,7 @@ import paper from 'paper';
 import { contentLayer, setStatus, type ItemData } from '../app';
 import { pushHistory } from '../history';
 import { selected, setSelection } from '../selection';
-import { makeRectPts, makeEllipsePts, makeStarPts, makeHeartPts, type Pt } from '../geometry';
+import { makeRectPts, makeEllipsePts, makeStarPts, makeHeartPts, makePolygonPts, type Pt } from '../geometry';
 
 /**
  * Stamps are saved vector groups (design.md: a stamp *factory*, not just a library).
@@ -19,6 +19,8 @@ export interface StampPart {
 }
 export interface Stamp {
   name: string;
+  /** Drawer category (defaults to 'Shapes' for the canonical built-ins). */
+  category?: string;
   parts: StampPart[];
 }
 
@@ -29,14 +31,20 @@ function poly(points: Pt[], fill: string | null, stroke: string | null = null): 
 }
 
 export const STARTER_STAMPS: Stamp[] = [
-  { name: 'Italy', parts: [poly(makeRectPts(0, 0, 30, 60), '#2E9E5B'), poly(makeRectPts(30, 0, 30, 60), '#fff', '#ddd'), poly(makeRectPts(60, 0, 30, 60), '#E04A4A')] },
-  { name: 'France', parts: [poly(makeRectPts(0, 0, 30, 60), '#3651A6'), poly(makeRectPts(30, 0, 30, 60), '#fff', '#ddd'), poly(makeRectPts(60, 0, 30, 60), '#E04A4A')] },
-  { name: 'Germany', parts: [poly(makeRectPts(0, 0, 90, 20), '#1a1a1a'), poly(makeRectPts(0, 20, 90, 20), '#E04A4A'), poly(makeRectPts(0, 40, 90, 20), '#FFC93C')] },
-  { name: 'Japan', parts: [poly(makeRectPts(0, 0, 90, 60), '#fff', '#ddd'), poly(makeEllipsePts(45, 30, 16, 16), '#D8362F')] },
-  { name: 'Star', parts: [poly(makeStarPts(45, 30, 28, 12), '#FFC93C', '#E0A700')] },
-  { name: 'Heart', parts: [poly(makeHeartPts(45, 30, 1.6), '#FF6B6B', '#d94f4f')] },
-  { name: 'Circle', parts: [poly(makeEllipsePts(45, 30, 26, 26), '#2EC4B6', '#1f9488')] },
-  { name: 'Square', parts: [poly(makeRectPts(18, 4, 54, 54), '#6C4AB6', '#553a91')] },
+  // Canonical shapes — instant, no fetch, the always-there basics.
+  { name: 'Star', category: 'Shapes', parts: [poly(makeStarPts(45, 30, 28, 12), '#FFC93C', '#E0A700')] },
+  { name: 'Heart', category: 'Shapes', parts: [poly(makeHeartPts(45, 30, 1.6), '#FF6B6B', '#d94f4f')] },
+  { name: 'Circle', category: 'Shapes', parts: [poly(makeEllipsePts(45, 30, 26, 26), '#2EC4B6', '#1f9488')] },
+  { name: 'Square', category: 'Shapes', parts: [poly(makeRectPts(18, 4, 54, 54), '#6C4AB6', '#553a91')] },
+  { name: 'Triangle', category: 'Shapes', parts: [poly(makePolygonPts(45, 32, 28, 3), '#FF8C42', '#d96f25')] },
+  { name: 'Pentagon', category: 'Shapes', parts: [poly(makePolygonPts(45, 30, 27, 5), '#3DB2FF', '#2a8fd6')] },
+  { name: 'Hexagon', category: 'Shapes', parts: [poly(makePolygonPts(45, 30, 27, 6), '#2EC4B6', '#1f9488')] },
+  { name: 'Diamond', category: 'Shapes', parts: [poly(makePolygonPts(45, 30, 27, 4), '#F38BB0', '#d96f97')] },
+  // Lightweight built-in flags (Commons has more under the Flags tab).
+  { name: 'Italy', category: 'Flags', parts: [poly(makeRectPts(0, 0, 30, 60), '#2E9E5B'), poly(makeRectPts(30, 0, 30, 60), '#fff', '#ddd'), poly(makeRectPts(60, 0, 30, 60), '#E04A4A')] },
+  { name: 'France', category: 'Flags', parts: [poly(makeRectPts(0, 0, 30, 60), '#3651A6'), poly(makeRectPts(30, 0, 30, 60), '#fff', '#ddd'), poly(makeRectPts(60, 0, 30, 60), '#E04A4A')] },
+  { name: 'Germany', category: 'Flags', parts: [poly(makeRectPts(0, 0, 90, 20), '#1a1a1a'), poly(makeRectPts(0, 20, 90, 20), '#E04A4A'), poly(makeRectPts(0, 40, 90, 20), '#FFC93C')] },
+  { name: 'Japan', category: 'Flags', parts: [poly(makeRectPts(0, 0, 90, 60), '#fff', '#ddd'), poly(makeEllipsePts(45, 30, 16, 16), '#D8362F')] },
 ];
 
 let myStamps: Stamp[] = loadMyStamps();

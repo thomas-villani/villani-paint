@@ -27,6 +27,19 @@ export function makeEllipsePts(cx: number, cy: number, rx: number, ry: number, n
   return p;
 }
 
+/**
+ * Regular polygon (pentagon, hexagon, octagon, …). `rot` is the angle of the first
+ * vertex; defaults to straight up (-90°) so shapes sit point-up like a kid expects.
+ */
+export function makePolygonPts(cx: number, cy: number, r: number, n: number, rot = -Math.PI / 2): Pt[] {
+  const p: Pt[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = rot + (i * Math.PI * 2) / n;
+    p.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
+  }
+  return p;
+}
+
 export function makeStarPts(cx: number, cy: number, R: number, r: number, n = 5): Pt[] {
   const p: Pt[] = [];
   for (let i = 0; i < n * 2; i++) {

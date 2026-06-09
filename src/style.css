@@ -22,8 +22,20 @@ button{font-family:inherit;cursor:pointer}
 .brand{font-weight:700;font-size:22px;color:var(--grape);letter-spacing:.5px;margin-right:6px;white-space:nowrap}
 .brand small{font-weight:500;font-size:12px;color:#9a93c2;display:block;margin-top:-4px}
 .grp{display:flex;align-items:center;gap:6px;padding:4px 8px;background:#f6f3ff;border-radius:14px}
+.grp.right{margin-left:auto;background:#efeaff}
 .swatch{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
 .swatch.sel{outline:3px solid var(--grape);outline-offset:1px}
+.swatch.nofill{background:linear-gradient(45deg,#fff 43%,#ff5a5a 43%,#ff5a5a 57%,#fff 57%)}
+/* fill / outline target chips */
+.colorChip{display:flex;align-items:center;gap:5px;border:2px solid var(--line);background:#fff;
+  border-radius:12px;padding:3px 9px 3px 4px;font-family:inherit;font-weight:600;font-size:11px;color:var(--ink)}
+.colorChip.sel{border-color:var(--grape);background:#efe8ff}
+.colorChip .disc{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);background:#fff}
+.colorChip.off .disc{background:linear-gradient(45deg,#fff 43%,#ff5a5a 43%,#ff5a5a 57%,#fff 57%)}
+.sep{width:1px;height:24px;background:var(--line);margin:0 3px}
+.eyedropBtn{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--line);
+  background:#fff;border-radius:10px;padding:0}
+.eyedropBtn:active{transform:translateY(1px)}
 .thick{width:34px;height:30px;border-radius:10px;border:2px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink)}
 .thick.sel{border-color:var(--grape);background:#efe8ff}
 .thick .dot{background:var(--ink);border-radius:50%}
@@ -65,7 +77,12 @@ canvas{display:block;border-radius:8px;touch-action:none}
 #board[data-cursor="line"] canvas,
 #board[data-cursor="rect"] canvas,
 #board[data-cursor="ellipse"] canvas,
-#board[data-cursor="star"] canvas{cursor:crosshair}
+#board[data-cursor="star"] canvas,
+#board[data-cursor="pentagon"] canvas,
+#board[data-cursor="hexagon"] canvas,
+#board[data-cursor="octagon"] canvas,
+#board[data-cursor="star6"] canvas,
+#board[data-cursor="star7"] canvas{cursor:crosshair}
 #board[data-cursor="text"] canvas{cursor:text}
 #board[data-cursor="bucket"] canvas{cursor:pointer}
 #board[data-cursor="eraser"] canvas{cursor:cell}
@@ -73,16 +90,27 @@ canvas{display:block;border-radius:8px;touch-action:none}
 
 /* right drawer */
 #drawer{
-  width:184px; background:var(--panel); border-left:3px solid var(--line);
+  width:210px; background:var(--panel); border-left:3px solid var(--line);
   display:flex; flex-direction:column; padding:12px 10px; gap:8px; min-height:0;
 }
 #drawer h3{margin:2px 0 0;font-size:15px;color:var(--grape)}
 #drawer .hint{font-size:11px;color:#9a93c2;margin:0 0 4px;line-height:1.3}
+#stampSearch{
+  font-family:inherit;font-size:13px;padding:7px 10px;border:2px solid var(--line);
+  border-radius:12px;outline:none;background:#faf9ff;color:var(--ink);
+}
+#stampSearch:focus{border-color:var(--grape)}
+#stampTabs{display:flex;flex-wrap:wrap;gap:4px}
+.stab{
+  border:2px solid var(--line);background:#fff;color:var(--grape);font-family:inherit;
+  font-weight:600;font-size:11px;padding:3px 8px;border-radius:999px;
+}
+.stab.sel{background:var(--grape);color:#fff;border-color:var(--grape)}
 #stampGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:auto;align-content:start;flex:1;padding-right:2px}
 .stamp{background:#f6f3ff;border:2px solid var(--line);border-radius:14px;padding:4px;aspect-ratio:1;
   display:grid;place-items:center}
 .stamp:hover{border-color:var(--grape)}
-.stamp canvas{width:100%;height:100%;border-radius:8px;background:#fff}
+.stamp canvas,.stamp img{width:100%;height:100%;border-radius:8px;background:#fff;object-fit:contain}
 .saveStampBtn{margin-top:auto}
 
 .pill{font-size:11px;color:#9a93c2;text-align:center;padding:2px}

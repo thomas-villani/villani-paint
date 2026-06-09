@@ -14,7 +14,8 @@ Guiding stars, when a decision is ambiguous: **P2** (everything stays grabbable)
 - **Foundation:** Vite + TypeScript + **Paper.js**, deployed to **GitHub Pages**
   (`.github/workflows/deploy.yml`, relative `base`). Repo: `thomas-villani/villani-paint`.
 - **Where we are:** Milestone 0 ✅ done. Milestone 1 ✅ done except *fill-joins-shape* and a
-  couple of small affordances (see below). Milestones 2+ not started.
+  couple of small affordances (see below). Milestone 5 🚧 started early — bundled SVG stamp
+  pack (OpenMoji + Commons) with a categorized, searchable browser.
 - **Reference prototype:** `pixie-studio.html` (kept in repo; source of the ported algorithms).
 
 Legend: ✅ done · 🚧 in progress · ⬜ not started · ⛔ deliberately deferred
@@ -53,8 +54,14 @@ The real spec from his first test. Mostly landed; a few seams remain.
 - ✅ **Per-tool cursors** — `#board[data-cursor]` CSS (`src/style.css`, `setActiveTool`)
 - ✅ **Background affordance** — lock-as-background + free-to-edit toggle (`toggleBackground`)
 - ⬜ **Background hide/show** — `notes.md` #4 also wants *hide*; not implemented yet
-- ⬜ **More basic shapes** — pentagon, hexagon, octagon, n-pointed stars, etc. Generalize
-  the polygon maker (`makeStarPts` already takes a point count) and add toolbar entries
+- ✅ **More basic shapes** — pentagon / hexagon / octagon + 6- & 7-point star drawable tools
+  (`makePolygonPts` in `geometry.ts`; the shared shape tool keys off `state.tool` via
+  `POLY_SIDES` / `STAR_POINTS`). Eyedropper left the rail (now in the palette) to make room.
+- ✅ **Fill vs. outline clarity** (`notes.md` #15/#16) — palette now has explicit **Outline**
+  and **Fill** target chips (tap one, then a color); Fill chip doubles as the no-fill control;
+  eyedropper moved into the palette. (`src/ui/palette.ts`; fill toggle removed from `thickness.ts`.)
+- ✅ **File actions top-right** (`notes.md` #17) — save/open/export/clear are a right-aligned
+  cluster (`#fileActions.right`). *Note: the "move toolbar down" half is unconfirmed — ask Phil/Tom.*
 - ⛔ **Fill should join the shape** (`notes.md` #3) — **deferred, highest-priority gap.**
   Today the bucket emits a standalone region. Want: after tracing, if the new region sits
   on/inside an existing closed path (and it isn't `background`), `unite()` with it (or
@@ -62,7 +69,7 @@ The real spec from his first test. Mostly landed; a few seams remain.
   `src/tools/bucket.ts`; Paper gives `Path.unite()`.
 
 **To close Milestone 1:** wire forward/backward z-order buttons, add background hide/show,
-add the extra shapes, and implement fill-joins-shape.
+and implement fill-joins-shape.
 
 ---
 
@@ -98,10 +105,23 @@ Amplify his own marks; **no open generation**.
 
 ---
 
-## Milestone 5 — Curated import  (design.md Phase 4, P5 walled garden) ⬜
+## Milestone 5 — Curated import  (design.md Phase 4, P5 walled garden) 🚧
 
-- ⬜ Wire in Tom's moderated search tool (from Tellu) for clip-art + coloring-page outlines
-- ⬜ Bundle real blank **map outlines** as stamps/backgrounds
+- ✅ **Bundled SVG stamp pack** — build-time fetcher pulls a *curated* list into `public/stamps/`
+  and regenerates `src/scene/stampManifest.json` + `CREDITS.md`. Sources: **OpenMoji**
+  (CC BY-SA — animals/food/vehicles/plants) and **Wikimedia Commons** (flags + blank maps).
+  Edit `scripts/stamp-sources.json`, then `npm run stamps:fetch` (incremental, retries Commons'
+  429s with backoff). Placement uses `paper.importSVG` → real editable groups (`stampLibrary.ts`).
+- ✅ **Stamp browser** — drawer now has category tabs + a name search over the *bundled* set
+  (no live web queries — that's the walled garden). Two thumbnail kinds: poly (canvas) + SVG (`<img>`).
+- 🚧 **Better selector/browser UI** — current tabs+search is the v1; richer browsing (bigger
+  previews, recents, favorites) is wanted (user note).
+- ⬜ **Maps as coloring pages, not stamps** — world/europe maps are bundled as stamps for now
+  (heavy: world ≈ 1 MB). They really want a dedicated *coloring-page / background* flow
+  (`notes.md`: "pre-built coloring pages"). Likely place-as-background + the fill tool.
+- ⬜ **Live moderated search + caching** — kid-facing search routed through Tom's moderated tool
+  (Tellu), results cached (IndexedDB / service worker). Deliberately *after* the bundle. Tracks
+  `notes.md` "Eventually: web search for templates / clipart".
 - ⬜ Capture **SVG off the clipboard** when present (PowerPoint copies arrive editable)
 
 ---
@@ -137,14 +157,20 @@ src/
   bucket/            floodfill.ts, trace.ts (pure, ported, + trace.test.ts)
   tools/             index.ts (registry/cursors) · select · pen · shapes ·
                      text · bucket · eraser · eyedropper · style.ts
-  scene/             serialize.ts (.pixie/PNG/SVG) · stamps.ts
-  ui/                toolbar · palette · thickness · stampDrawer · topbar
+  scene/             serialize.ts (.pixie/PNG/SVG) · stamps.ts (poly) ·
+                     stampLibrary.ts (SVG pack, importSVG) · stampManifest.json (generated)
+  ui/                toolbar · palette (outline/fill chips) · thickness ·
+                     stampDrawer (tabs + search) · topbar
+scripts/             fetch-stamps.mjs + stamp-sources.json  (npm run stamps:fetch)
+public/stamps/       bundled SVG art + CREDITS.md (downloaded, committed)
 ```
 
 ## How to work
 
 - `npm run dev` — local dev server (hot reload)
 - `npm test` — Vitest (pure functions); `npm run build` — typecheck + production build
+- `npm run stamps:fetch` — (re)download the curated SVG stamp pack into `public/stamps/`
+  and regenerate the manifest + credits (incremental; edit `scripts/stamp-sources.json` first)
 - Push to `main` → GitHub Actions builds, tests, and publishes to Pages
 - **Validate against Phil** after each milestone (design.md Phase 0 loop): have him rebuild
   a flag-map, log the first 3–5 stomp-offs. *That list re-prioritizes this file.*

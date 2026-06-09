@@ -13,6 +13,8 @@ export interface ToolDef {
   label: string;
   icon: string;
   hint: string;
+  /** Skip this tool in the left rail (it lives elsewhere, e.g. eyedropper in the palette). */
+  hidden?: boolean;
 }
 
 const STROKE = 'stroke="#33304a"';
@@ -56,6 +58,36 @@ export const TOOL_DEFS: ToolDef[] = [
     icon: `<polygon points="17,4 21,13 31,13 23,19 26,29 17,23 8,29 11,19 3,13 13,13" fill="none" ${STROKE} stroke-width="2" stroke-linejoin="round"/>`,
   },
   {
+    name: 'pentagon',
+    label: 'Pentagon',
+    hint: 'Pentagon: drag to make a 5-sided shape.',
+    icon: `<polygon points="17,5 28,13 24,27 10,27 6,13" fill="none" ${STROKE} stroke-width="2.2" stroke-linejoin="round"/>`,
+  },
+  {
+    name: 'hexagon',
+    label: 'Hexagon',
+    hint: 'Hexagon: drag to make a 6-sided shape.',
+    icon: `<polygon points="17,5 27,12 27,23 17,29 7,23 7,12" fill="none" ${STROKE} stroke-width="2.2" stroke-linejoin="round"/>`,
+  },
+  {
+    name: 'octagon',
+    label: 'Octagon',
+    hint: 'Octagon: drag to make an 8-sided shape.',
+    icon: `<polygon points="22,6 27,12 27,22 22,28 12,28 7,22 7,12 12,6" fill="none" ${STROKE} stroke-width="2.2" stroke-linejoin="round"/>`,
+  },
+  {
+    name: 'star6',
+    label: 'Star 6',
+    hint: 'Star 6: drag to make a six-pointed star.',
+    icon: `<polygon points="17,4 20,12 28,11 22,17 28,24 20,22 17,30 14,22 6,24 12,17 6,11 14,12" fill="none" ${STROKE} stroke-width="2" stroke-linejoin="round"/>`,
+  },
+  {
+    name: 'star7',
+    label: 'Star 7',
+    hint: 'Star 7: drag to make a seven-pointed star.',
+    icon: `<polygon points="17,4 19,12 27,9 22,16 30,20 21,20 23,29 17,23 11,29 13,20 4,20 12,16 7,9 15,12" fill="none" ${STROKE} stroke-width="2" stroke-linejoin="round"/>`,
+  },
+  {
     name: 'text',
     label: 'Words',
     hint: 'Words: click, then type. Double-click later to fix it!',
@@ -78,6 +110,7 @@ export const TOOL_DEFS: ToolDef[] = [
     label: 'Pick color',
     hint: 'Pick color: click anything to grab its color.',
     icon: `<path d="M20 6 a3 3 0 0 1 5 5 L13 23 L8 25 L10 20 Z" fill="none" ${STROKE} stroke-width="2" stroke-linejoin="round"/>`,
+    hidden: true, // lives in the color palette up top, not the tool rail
   },
 ];
 
@@ -95,6 +128,11 @@ export function registerTools(): void {
   tools.rect = shapeTool;
   tools.ellipse = shapeTool;
   tools.star = shapeTool;
+  tools.pentagon = shapeTool;
+  tools.hexagon = shapeTool;
+  tools.octagon = shapeTool;
+  tools.star6 = shapeTool;
+  tools.star7 = shapeTool;
   tools.text = createTextTool();
   tools.bucket = createBucketTool();
   tools.eraser = createEraserTool();

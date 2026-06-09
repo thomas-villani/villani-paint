@@ -12,6 +12,7 @@
     "useDefineForClassFields": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "resolveJsonModule": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": false,
     "types": ["vitest/globals"]

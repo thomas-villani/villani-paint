@@ -3,7 +3,7 @@ import { state } from '../app';
 import { pushHistory } from '../history';
 import { selected, redrawOverlay } from '../selection';
 
-/** Line thickness picker + dashed toggle + outline/fill toggle. */
+/** Line thickness picker + dashed toggle. (Fill on/off lives in the color palette.) */
 const SIZES: Array<[number, string]> = [
   [3, '8'],
   [6, '14'],
@@ -43,20 +43,6 @@ export function buildThickness(): void {
     });
   });
   el.appendChild(dash);
-
-  const fill = document.createElement('button');
-  fill.className = 'thick' + (state.fillEnabled ? ' sel' : '');
-  fill.textContent = '⬤';
-  fill.title = 'Fill on/off (outline only)';
-  fill.addEventListener('click', () => {
-    state.fillEnabled = !state.fillEnabled;
-    fill.classList.toggle('sel', state.fillEnabled);
-    applyToSelection((item) => {
-      if (item instanceof paper.PointText) return;
-      item.fillColor = state.fillEnabled ? new paper.Color(state.fillColor) : null;
-    });
-  });
-  el.appendChild(fill);
 }
 
 function applyToSelection(fn: (item: paper.Item) => void): void {

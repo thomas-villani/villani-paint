@@ -5,6 +5,7 @@ export function buildToolbar(): void {
   const el = document.getElementById('tools')!;
   el.innerHTML = '';
   for (const def of TOOL_DEFS) {
+    if (def.hidden) continue;
     const b = document.createElement('button');
     b.className = 'tool';
     b.dataset.t = def.name;

@@ -1,0 +1,347 @@
+[
+  {
+    "category": "Animals",
+    "name": "Bear",
+    "file": "stamps/animals/bear.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Bee",
+    "file": "stamps/animals/bee.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Butterfly",
+    "file": "stamps/animals/butterfly.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Cat",
+    "file": "stamps/animals/cat.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Dog",
+    "file": "stamps/animals/dog.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Elephant",
+    "file": "stamps/animals/elephant.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Fish",
+    "file": "stamps/animals/fish.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Fox",
+    "file": "stamps/animals/fox.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Frog",
+    "file": "stamps/animals/frog.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Lion",
+    "file": "stamps/animals/lion.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Owl",
+    "file": "stamps/animals/owl.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Penguin",
+    "file": "stamps/animals/penguin.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Turtle",
+    "file": "stamps/animals/turtle.svg"
+  },
+  {
+    "category": "Animals",
+    "name": "Unicorn",
+    "file": "stamps/animals/unicorn.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Brazil",
+    "file": "stamps/flags/brazil.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Canada",
+    "file": "stamps/flags/canada.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Denmark",
+    "file": "stamps/flags/denmark.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "France",
+    "file": "stamps/flags/france.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Germany",
+    "file": "stamps/flags/germany.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Greece",
+    "file": "stamps/flags/greece.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Ireland",
+    "file": "stamps/flags/ireland.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Italy",
+    "file": "stamps/flags/italy.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Japan",
+    "file": "stamps/flags/japan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Mexico",
+    "file": "stamps/flags/mexico.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Netherlands",
+    "file": "stamps/flags/netherlands.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Spain",
+    "file": "stamps/flags/spain.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Sweden",
+    "file": "stamps/flags/sweden.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Switzerland",
+    "file": "stamps/flags/switzerland.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "United Kingdom",
+    "file": "stamps/flags/united-kingdom.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "United States",
+    "file": "stamps/flags/united-states.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Apple",
+    "file": "stamps/food/apple.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Banana",
+    "file": "stamps/food/banana.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Cake",
+    "file": "stamps/food/cake.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Carrot",
+    "file": "stamps/food/carrot.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Cookie",
+    "file": "stamps/food/cookie.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Donut",
+    "file": "stamps/food/donut.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Grapes",
+    "file": "stamps/food/grapes.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Hamburger",
+    "file": "stamps/food/hamburger.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Ice Cream",
+    "file": "stamps/food/ice-cream.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Pizza",
+    "file": "stamps/food/pizza.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Strawberry",
+    "file": "stamps/food/strawberry.svg"
+  },
+  {
+    "category": "Food",
+    "name": "Watermelon",
+    "file": "stamps/food/watermelon.svg"
+  },
+  {
+    "category": "Maps",
+    "name": "Europe",
+    "file": "stamps/maps/europe.svg"
+  },
+  {
+    "category": "Maps",
+    "name": "United States",
+    "file": "stamps/maps/united-states.svg"
+  },
+  {
+    "category": "Maps",
+    "name": "World",
+    "file": "stamps/maps/world.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Blossom",
+    "file": "stamps/plants/blossom.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Cactus",
+    "file": "stamps/plants/cactus.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Clover",
+    "file": "stamps/plants/clover.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Evergreen",
+    "file": "stamps/plants/evergreen.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Maple Leaf",
+    "file": "stamps/plants/maple-leaf.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Mushroom",
+    "file": "stamps/plants/mushroom.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Palm Tree",
+    "file": "stamps/plants/palm-tree.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Rose",
+    "file": "stamps/plants/rose.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Seedling",
+    "file": "stamps/plants/seedling.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Sunflower",
+    "file": "stamps/plants/sunflower.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Tree",
+    "file": "stamps/plants/tree.svg"
+  },
+  {
+    "category": "Plants",
+    "name": "Tulip",
+    "file": "stamps/plants/tulip.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Airplane",
+    "file": "stamps/vehicles/airplane.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Bicycle",
+    "file": "stamps/vehicles/bicycle.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Bus",
+    "file": "stamps/vehicles/bus.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Car",
+    "file": "stamps/vehicles/car.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Fire Engine",
+    "file": "stamps/vehicles/fire-engine.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Helicopter",
+    "file": "stamps/vehicles/helicopter.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Police Car",
+    "file": "stamps/vehicles/police-car.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Rocket",
+    "file": "stamps/vehicles/rocket.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Sailboat",
+    "file": "stamps/vehicles/sailboat.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Tractor",
+    "file": "stamps/vehicles/tractor.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Train",
+    "file": "stamps/vehicles/train.svg"
+  },
+  {
+    "category": "Vehicles",
+    "name": "Truck",
+    "file": "stamps/vehicles/truck.svg"
+  }
+]

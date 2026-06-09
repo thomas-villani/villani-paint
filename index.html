@@ -33,14 +33,14 @@
       <button class="act ghost" id="setBg" title="Make the picked picture the background">⬇ Background</button>
     </div>
 
-    <div class="grp">
+    <div class="grp right" id="fileActions" title="Save, open, and export">
       <button class="act" id="save" title="Save your picture to open later">💾 Save</button>
       <button class="act ghost" id="open" title="Open a saved picture">📂 Open</button>
-      <button class="act" id="png" title="Save as a picture to print">🏁 Export PNG</button>
+      <button class="act" id="png" title="Save as a picture to print">🏁 PNG</button>
       <button class="act ghost" id="svg" title="Save as an editable SVG">◇ SVG</button>
+      <button class="act warn" id="clear" title="Start over">🧹 Clear</button>
     </div>
 
-    <button class="act warn" id="clear" title="Start over">🧹 Clear</button>
     <input type="file" id="fileImg" accept="image/*" hidden>
     <input type="file" id="fileOpen" accept=".pixie,application/json" hidden>
   </div>
@@ -56,8 +56,9 @@
     </div>
 
     <div id="drawer">
-      <h3>Stamp drawer</h3>
-      <p class="hint">Tap a stamp to drop it on your picture. Make your own with the button below.</p>
+      <h3>Stamps</h3>
+      <input id="stampSearch" type="search" placeholder="🔎 Search stamps…" autocomplete="off" spellcheck="false">
+      <div id="stampTabs"></div>
       <div id="stampGrid"></div>
       <button class="act saveStampBtn" id="saveStamp" title="Turn what you picked into a stamp">⭐ Save my stamp</button>
       <div class="pill" id="status">Pick a tool and start!</div>

@@ -1,21 +1,41 @@
 Phil's first-test feedback (the real spec). Completion tracked here; details in plan.md.
 
 - [ ] When drawing, need to be able to add more strokes to the same "group", and group separate strokes together. _(grouping done; per-stroke drill-in/append pending)_
-
-- [x] Allow custom defined color palettes too (save the colors he changes them to, and need an eyedropper too)
-
 - [ ] The fill works pretty good, but it should probably join the shape (unless it was over the background)
-
 - [ ] Need clearer way to select / hide background, layers, groupings, etc. _(background lock/free + group + z-order done; hide/show pending)_
 
+- [ ] Need to be able to re-order Z (move forward, move behind, move to back, move to front) _(to-front/to-back done; forward/backward buttons pending)_
+
+- [x] Need more basic shapes to draw other than box, circle, star. Pentagon, hexagon, octagon, six pointed star, seven pointed star, etc. More shapes! _(pentagon/hexagon/octagon + 6- & 7-point star tools added)_
+
+- [x] More pre-built stamps _(OpenMoji + Wikimedia Commons SVG pack — animals, food, vehicles, plants, flags, maps; categorized + searchable; placed as editable groups via importSVG)_
+- [ ] Pre-built "coloring pages" - we can find a collection. E.g. maps, pictures, etc. _(maps now bundled as stamps; a dedicated coloring-page/background flow still pending)_
+- [ ] Way to turn a photo into an outlined image for coloring
+- [ ] Mode to snap to edges/points, snap linear, etc.
+- [x] How to change fill-color vs. outline color? Not clear from UI _(separate Outline / Fill chips in the palette — tap one, then a color)_
+- [x] Eyedropper tool should be in color palette on top. _(moved out of the tool rail into the palette next to the swatches)_
+- [x] Move top tool bar down and "save/open/export" to top right _(save/open/export/clear now a right-aligned cluster; "move toolbar down" interpretation still open)_
+- [ ] Need copy/paste shapes/groups within canvas
+- [ ] Paste from clipboard?
+- [ ] Allow opacity!
+- [ ] Need font selector with a few basic choices
+
+- [ ] Eventually: magic wand selector
+- [ ] Eventually: web search for templates / images / clipart to bring in
+
+
+- [ ] Allow naming a picture
+- [ ] Save as ".vif" for villani-image-format - need to ask for the name?
+- [ ] Add sweetalert for dialogs
+- [ ] A way to control threshold for flood fill?
+---
+## Completed
+
+- [x] Allow custom defined color palettes too (save the colors he changes them to, and need an eyedropper too)
 - [x] Need to show different mouse cursors for different tools.
 
 - [x] Need some kind of eraser too
 
-- [ ] Need to be able to re-order Z (move forward, move behind, move to back, move to front) _(to-front/to-back done; forward/backward buttons pending)_
-
 - [x] Shapes all draw with white fill - need to be able to draw outline only too and set fill color.
 
 - [x] Need to be able to select multiple objects
-
-- [ ] Need more basic shapes to draw other than box, circle, star. Pentagon, hexagon, octagon, six pointed star, seven pointed star, etc. More shapes!

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { makeRectPts, makeEllipsePts, makeStarPts, makeHeartPts } from './geometry';
+import { makeRectPts, makeEllipsePts, makeStarPts, makeHeartPts, makePolygonPts } from './geometry';
 
 describe('shape point generators', () => {
   it('makeRectPts gives the four corners clockwise', () => {
@@ -30,6 +30,20 @@ describe('shape point generators', () => {
       const dist = Math.hypot(p.x - cx, p.y - cy);
       expect(dist).toBeCloseTo(i % 2 ? r : R, 6);
     });
+  });
+
+  it('makePolygonPts returns n vertices all on the circle, first one straight up', () => {
+    const pts = makePolygonPts(0, 0, 10, 6);
+    expect(pts).toHaveLength(6);
+    for (const p of pts) expect(Math.hypot(p.x, p.y)).toBeCloseTo(10, 6);
+    // default rotation puts the first vertex at the top (angle -90°)
+    expect(pts[0].x).toBeCloseTo(0, 6);
+    expect(pts[0].y).toBeCloseTo(-10, 6);
+  });
+
+  it('makePolygonPts respects the side count (pentagon/octagon)', () => {
+    expect(makePolygonPts(0, 0, 5, 5)).toHaveLength(5);
+    expect(makePolygonPts(0, 0, 5, 8)).toHaveLength(8);
   });
 
   it('makeHeartPts returns 60 points centered near the anchor', () => {
