@@ -7,6 +7,7 @@ import { createTextTool } from './text';
 import { createBucketTool } from './bucket';
 import { createEraserTool } from './eraser';
 import { createEyedropperTool } from './eyedropper';
+import { createPolylineTool, cancelPolyline } from './polyline';
 
 export interface ToolDef {
   name: string;
@@ -40,6 +41,12 @@ export const TOOL_DEFS: ToolDef[] = [
     label: 'Line',
     hint: 'Line: drag from here to there.',
     icon: `<line x1="6" y1="26" x2="28" y2="8" ${STROKE} stroke-width="3" stroke-linecap="round"/>`,
+  },
+  {
+    name: 'polyline',
+    label: 'Polygon',
+    hint: 'Polygon: click to drop corners; click the first dot to close it (or press Enter for an open line).',
+    icon: `<polyline points="6,25 13,8 22,18 28,7" fill="none" ${STROKE} stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6" cy="25" r="2.6" fill="#33304a"/><circle cx="28" cy="7" r="2.6" fill="#33304a"/>`,
   },
   {
     name: 'rect',
@@ -116,8 +123,8 @@ export const TOOL_DEFS: ToolDef[] = [
   },
 ];
 
-/** Shape tools that live in the "Shapes" flyout, not the rail (everything but Box & Circle). */
-export const SHAPE_DRAWER = new Set(['line', 'star', 'pentagon', 'hexagon', 'octagon', 'star6', 'star7']);
+/** Shape tools that live in the "Shapes" flyout, not the rail (the polygon & star family). */
+export const SHAPE_DRAWER = new Set(['star', 'pentagon', 'hexagon', 'octagon', 'star6', 'star7']);
 for (const def of TOOL_DEFS) {
   if (SHAPE_DRAWER.has(def.name)) {
     def.hidden = true;
@@ -145,6 +152,7 @@ export function registerTools(): void {
   tools.star6 = shapeTool;
   tools.star7 = shapeTool;
   tools.text = createTextTool();
+  tools.polyline = createPolylineTool();
   tools.bucket = createBucketTool();
   tools.eraser = createEraserTool();
   tools.eyedropper = createEyedropperTool();
@@ -154,6 +162,7 @@ export function registerTools(): void {
 export function setActiveTool(name: string): void {
   const tool = tools[name];
   if (!tool) return;
+  if (state.tool === 'polyline' && name !== 'polyline') cancelPolyline(); // drop any in-progress points
   state.tool = name;
   tool.activate();
   board.setAttribute('data-cursor', name);

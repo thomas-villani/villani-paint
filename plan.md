@@ -24,11 +24,14 @@ Legend: ✅ done · 🚧 in progress · ⬜ not started · ⛔ deliberately defe
 
 ### Known bugs (triage first)
 
-- ⬜ **USA flag stamp — colors not rendering** (`notes.md`: "USA flag not working (color not
-  working?)"). The bundled US flag SVG places but appears wrong/uncolored. Suspect the
-  `importSVG` path (stars/stripes as a clip or `<use>`/`<pattern>` Paper doesn't honor) or a
-  fill-style collision. Reproduce, then check `stampLibrary.ts` import + the source SVG in
-  `public/stamps/`. Cheap to investigate, high annoyance for a flag-obsessed kid.
+- ✅ **USA flag stamp — stars rendered fill-less** — fixed. Root cause: the Commons SVG drew
+  the 50 stars as `<use xlink:href="#s">` clones of a fill-less path that inherited `fill="#FFF"`
+  from an ancestor `<g>`; paper.js `importSVG` drops that inheritance *through the `<use>` clone*,
+  so the stars came out unfilled. Replaced `public/stamps/flags/united-states.svg` with a
+  self-contained flag — explicit rects + 50 star `<path>`s each carrying their own
+  `fill="#FFFFFF"`, no `<use>`. (Generated geometry; fetch script skips existing files so it
+  won't be re-overwritten.) *Brazil/Mexico use `<use>` too but their clones carry their own
+  fills, so they were unaffected* — left as-is.
 
 ---
 
@@ -72,6 +75,12 @@ The real spec from his first test. Mostly landed; a few seams remain.
 - ✅ **More basic shapes** — pentagon / hexagon / octagon + 6- & 7-point star drawable tools
   (`makePolygonPts` in `geometry.ts`; the shared shape tool keys off `state.tool` via
   `POLY_SIDES` / `STAR_POINTS`). Eyedropper left the rail (now in the palette) to make room.
+- ✅ **Line back on the rail + new Polygon tool** — **Line** returned to the main rail (was an
+  oversight in the Shapes-flyout move). Added a click-to-place **Polygon/polyline** tool
+  (`src/tools/polyline.ts`): click to drop corners with a live rubber-band; hover the start dot
+  (≥3 pts) to snap-close into a filled polygon; click the last dot again or press Enter to finish
+  an open line; Backspace removes a point; Esc cancels. `cancelPolyline()` is called from
+  `setActiveTool` so switching tools mid-draw cleans up.
 - ✅ **Fill vs. outline clarity** (`notes.md` #15/#16) — palette now has explicit **Outline**
   and **Fill** target chips (tap one, then a color); Fill chip doubles as the no-fill control;
   eyedropper moved into the palette. (`src/ui/palette.ts`; fill toggle removed from `thickness.ts`.)
@@ -197,6 +206,11 @@ Grouped by theme; pull from here when picking a session's task.
 **Fill tuning** (`notes.md` #30) — also partly in M6
 - ⬜ **Flood-fill threshold control** — expose tolerance to the user (M6 lists the morphological
   gap-close; this is the simpler "let him turn a knob" version).
+
+**Effects** (`notes.md`, future) — bigger, lower-priority
+- ⬜ **Image effects** — blur, outline, threshold, mosaic. Threshold/outline overlap the
+  "photo → outlined image" coloring-page ask.
+- ⬜ **Color effects** — gradients, glow, etc.
 
 ---
 

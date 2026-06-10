@@ -40,11 +40,8 @@ export const STARTER_STAMPS: Stamp[] = [
   { name: 'Pentagon', category: 'Shapes', parts: [poly(makePolygonPts(45, 30, 27, 5), '#3DB2FF', '#2a8fd6')] },
   { name: 'Hexagon', category: 'Shapes', parts: [poly(makePolygonPts(45, 30, 27, 6), '#2EC4B6', '#1f9488')] },
   { name: 'Diamond', category: 'Shapes', parts: [poly(makePolygonPts(45, 30, 27, 4), '#F38BB0', '#d96f97')] },
-  // Lightweight built-in flags (Commons has more under the Flags tab).
-  { name: 'Italy', category: 'Flags', parts: [poly(makeRectPts(0, 0, 30, 60), '#2E9E5B'), poly(makeRectPts(30, 0, 30, 60), '#fff', '#ddd'), poly(makeRectPts(60, 0, 30, 60), '#E04A4A')] },
-  { name: 'France', category: 'Flags', parts: [poly(makeRectPts(0, 0, 30, 60), '#3651A6'), poly(makeRectPts(30, 0, 30, 60), '#fff', '#ddd'), poly(makeRectPts(60, 0, 30, 60), '#E04A4A')] },
-  { name: 'Germany', category: 'Flags', parts: [poly(makeRectPts(0, 0, 90, 20), '#1a1a1a'), poly(makeRectPts(0, 20, 90, 20), '#E04A4A'), poly(makeRectPts(0, 40, 90, 20), '#FFC93C')] },
-  { name: 'Japan', category: 'Flags', parts: [poly(makeRectPts(0, 0, 90, 60), '#fff', '#ddd'), poly(makeEllipsePts(45, 30, 16, 16), '#D8362F')] },
+  // Flags live in the bundled SVG pack (Flags tab) now — the old hand-rolled poly flags
+  // (Italy/France/Germany/Japan) were removed to avoid duplicates with the Commons set.
 ];
 
 let myStamps: Stamp[] = loadMyStamps();

@@ -22,7 +22,8 @@ Phil's first-test feedback (the real spec). Completion tracked here; details in 
 
 - [ ] Eventually: magic wand selector
 - [ ] Eventually: web search for templates / images / clipart to bring in
-
+- [ ] Future: image effects (blur, outlines, thresholding, mosaic, etc)
+- [ ] Future: color effects - gradients, glowing, etc.
 
 - [ ] Allow naming a picture
 - [ ] Save as ".vif" for villani-image-format - need to ask for the name?
@@ -33,7 +34,7 @@ Phil's first-test feedback (the real spec). Completion tracked here; details in 
 - [ ] Way to zoom in canvas
 - [ ] How are we persisting the custom stamps and whatnot? Perhaps we can leverage localstorage more
 
-- [ ] USA flag not working (color not working?)
+- [x] USA flag not working (color not working?) _(stars were fill-less via `<use>` inheritance paper.js drops; replaced with a self-contained flag SVG. Removed duplicate hand-made Italy/France/Germany/Japan flags too)_
 - [ ] Need better outline stock
 - [ ] Need to save to localstorage as well as to file
 - [ ] 

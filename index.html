@@ -14,7 +14,14 @@
     <div class="bar bar-file">
       <div class="brand">Villani Paint<small>draw • stamp • keep it</small></div>
 
-      <div class="grp right" id="fileActions" title="Save, open, and export">
+      <div class="grp right" id="bgctl" title="Background &amp; hiding">
+        <button class="act ghost" id="setBg" title="Make the picked picture the background">⬇ Background</button>
+        <button class="act ghost" id="freeBg" title="Free the background so you can move or delete it">🔓 Free</button>
+        <button class="act ghost" id="hide" title="Hide the picked thing (or the background)">🙈 Hide</button>
+        <button class="act ghost" id="showAll" title="Show everything that's hidden">👁 Show all</button>
+      </div>
+
+      <div class="grp" id="fileActions" title="Save, open, and export">
         <button class="act" id="save" title="Save your picture to open later">💾 Save</button>
         <button class="act ghost" id="open" title="Open a saved picture">📂 Open</button>
         <button class="act" id="png" title="Save as a picture to print">🏁 PNG</button>
@@ -45,13 +52,6 @@
       <div class="grp">
         <button class="act ghost" id="paste" title="Paste a picture you copied">📋 Paste</button>
         <button class="act ghost" id="addImg" title="Add a picture from your computer">🖼️ Add picture</button>
-      </div>
-
-      <div class="grp" id="bgctl" title="Background &amp; hiding">
-        <button class="act ghost" id="setBg" title="Make the picked picture the background">⬇ Background</button>
-        <button class="act ghost" id="freeBg" title="Free the background so you can move or delete it">🔓 Free</button>
-        <button class="act ghost" id="hide" title="Hide the picked thing (or the background)">🙈 Hide</button>
-        <button class="act ghost" id="showAll" title="Show everything that's hidden">👁 Show all</button>
       </div>
     </div>
 

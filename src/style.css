@@ -88,6 +88,7 @@ canvas{display:block;border-radius:8px;touch-action:none}
 #board[data-cursor="select"] canvas{cursor:default}
 #board[data-cursor="pen"] canvas{cursor:crosshair}
 #board[data-cursor="line"] canvas,
+#board[data-cursor="polyline"] canvas,
 #board[data-cursor="rect"] canvas,
 #board[data-cursor="ellipse"] canvas,
 #board[data-cursor="star"] canvas,
