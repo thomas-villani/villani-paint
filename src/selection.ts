@@ -125,7 +125,8 @@ export function moveSelection(delta: paper.Point): void {
 /** Items wholly inside a rectangle (marquee). */
 export function itemsInRect(rect: paper.Rectangle): paper.Item[] {
   return contentLayer.children.filter(
-    (item) => !isBackground(item) && !item.locked && rect.contains(item.bounds),
+    (item) =>
+      item.visible && !isBackground(item) && !item.locked && rect.contains(item.bounds),
   );
 }
 

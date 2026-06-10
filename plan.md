@@ -13,12 +13,22 @@ Guiding stars, when a decision is ambiguous: **P2** (everything stays grabbable)
 
 - **Foundation:** Vite + TypeScript + **Paper.js**, deployed to **GitHub Pages**
   (`.github/workflows/deploy.yml`, relative `base`). Repo: `thomas-villani/villani-paint`.
-- **Where we are:** Milestone 0 ✅ done. Milestone 1 ✅ done except *fill-joins-shape* and a
-  couple of small affordances (see below). Milestone 5 🚧 started early — bundled SVG stamp
-  pack (OpenMoji + Commons) with a categorized, searchable browser.
+- **Where we are:** Milestone 0 ✅ done. **Milestone 1 ✅ closed** — fill-joins-shape (recolor),
+  forward/backward z-order, background free/unset + hide/show all landed this session. Milestone 5
+  🚧 started early — bundled SVG stamp pack (OpenMoji + Commons) with a categorized, searchable
+  browser. *Next candidates:* the USA-flag bug (Known bugs), then M2 (stamps fully alive) or the
+  persistence backlog.
 - **Reference prototype:** `pixie-studio.html` (kept in repo; source of the ported algorithms).
 
 Legend: ✅ done · 🚧 in progress · ⬜ not started · ⛔ deliberately deferred
+
+### Known bugs (triage first)
+
+- ⬜ **USA flag stamp — colors not rendering** (`notes.md`: "USA flag not working (color not
+  working?)"). The bundled US flag SVG places but appears wrong/uncolored. Suspect the
+  `importSVG` path (stars/stripes as a clip or `<use>`/`<pattern>` Paper doesn't honor) or a
+  fill-style collision. Reproduce, then check `stampLibrary.ts` import + the source SVG in
+  `public/stamps/`. Cheap to investigate, high annoyance for a flag-obsessed kid.
 
 ---
 
@@ -43,17 +53,22 @@ The real spec from his first test. Mostly landed; a few seams remain.
 
 - ✅ **Multi-select** — shift-click + marquee (`src/selection.ts`, `src/tools/select.ts`)
 - ✅ **Grouping** — Group / Ungroup (`src/arrange.ts`; keyboard Ctrl+G / Ctrl+Shift+G)
-- ✅ **Z-order** — *to-front / to-back* exposed as buttons; *forward / backward* step
-  functions exist (`bringForward`/`sendBackward` in `src/arrange.ts`) but are **not wired
-  to UI yet** ⬜
+- ✅ **Z-order** — *to-front / to-back* **and** *forward / backward* now all wired to rail
+  buttons (`bringForward`/`sendBackward` in `src/arrange.ts`; `#forward`/`#backward` in
+  `index.html`, wired in `topbar.ts`)
 - ✅ **Outline vs. fill** — independent fill + "no fill" toggle (`src/ui/thickness.ts`,
   `src/tools/style.ts`); shapes no longer force white fill
 - ✅ **Eraser** — object eraser (`src/tools/eraser.ts`); vector subtract-from-path ⛔ later
 - ✅ **Eyedropper + saved palettes** — pick color off canvas; custom colors persist to
   `localStorage` (`src/tools/eyedropper.ts`, `src/ui/palette.ts`)
 - ✅ **Per-tool cursors** — `#board[data-cursor]` CSS (`src/style.css`, `setActiveTool`)
-- ✅ **Background affordance** — lock-as-background + free-to-edit toggle (`toggleBackground`)
-- ⬜ **Background hide/show** — `notes.md` #4 also wants *hide*; not implemented yet
+- ✅ **Background affordance** — explicit *set* (`setBackground`) and *free/unset*
+  (`freeBackground`) verbs, split out of the old one-way `toggleBackground` (Tom: it was
+  effectively one-way). Free makes the bg editable, visible, and selected so it can be
+  moved/deleted. Buttons `#setBg` / `#freeBg` (`arrange.ts`, `topbar.ts`).
+- ✅ **Hide / show** (`notes.md` #5) — `hideSelection` hides the selection (or toggles the
+  background's visibility when nothing's picked); `showAll` is the recovery path. Hidden items
+  are no longer marquee-selectable (`itemsInRect` now checks `visible`). Buttons `#hide`/`#showAll`.
 - ✅ **More basic shapes** — pentagon / hexagon / octagon + 6- & 7-point star drawable tools
   (`makePolygonPts` in `geometry.ts`; the shared shape tool keys off `state.tool` via
   `POLY_SIDES` / `STAR_POINTS`). Eyedropper left the rail (now in the palette) to make room.
@@ -62,14 +77,16 @@ The real spec from his first test. Mostly landed; a few seams remain.
   eyedropper moved into the palette. (`src/ui/palette.ts`; fill toggle removed from `thickness.ts`.)
 - ✅ **File actions top-right** (`notes.md` #17) — save/open/export/clear are a right-aligned
   cluster (`#fileActions.right`). *Note: the "move toolbar down" half is unconfirmed — ask Phil/Tom.*
-- ⛔ **Fill should join the shape** (`notes.md` #3) — **deferred, highest-priority gap.**
-  Today the bucket emits a standalone region. Want: after tracing, if the new region sits
-  on/inside an existing closed path (and it isn't `background`), `unite()` with it (or
-  recolor that path) instead of dropping a separate blob. Hook point: end of `fillAt()` in
-  `src/tools/bucket.ts`; Paper gives `Path.unite()`.
+- ✅ **Fill joins the shape** (`notes.md` #4) — **recolor approach** (chosen over unite/attach):
+  `fillAt()` first checks `shapeToRecolor(point)` — the top-most closed, non-background path the
+  click lands inside — and just sets that path's `fillColor` instead of dropping a standalone
+  region. Clicking the bare background still traces a region (the "unless it was over the
+  background" carve-out). Groups/rasters/open paths are skipped so a flag group can't be wrecked.
+  *Known tradeoff:* with a shape on top carving out a sub-region, the whole host recolors (not
+  just the visible gap) — accepted; the odd-gap case is rare for a 5yo. (`src/tools/bucket.ts`.)
 
-**To close Milestone 1:** wire forward/backward z-order buttons, add background hide/show,
-and implement fill-joins-shape.
+**Milestone 1 ✅ closed.** All of Phil's first-test spec has landed. Remaining fill *quality*
+work (gap-closing, threshold knob) lives in M6 / the backlog, not M1.
 
 ---
 
@@ -141,6 +158,45 @@ Amplify his own marks; **no open generation**.
 
 - ⬜ **Map region detection** — tap a country in an imported outline → fill/stamp snaps to
   that region. The genuinely hard contour-arrangement problem; where heavier ML/CV is justified.
+
+---
+
+## Backlog — editor QoL & persistence (from `notes.md`, not yet milestoned)
+
+Practical asks from Phil/Tom that don't belong to a design-phase milestone but are real work.
+Grouped by theme; pull from here when picking a session's task.
+
+**Persistence & files** (`notes.md` #27–28, #34, #38)
+- ⬜ **Save to localStorage as well as to file** — autosave the current picture to
+  `localStorage` (restore on reload) in addition to explicit Save. *New feedback.*
+- ⬜ **Persist custom stamps + palettes more** — "leverage localStorage more" for the things
+  he creates (saved stamps already? palettes already do — audit what's volatile vs. saved).
+- ⬜ **Name a picture** + **Save-as `.vif`** ("villani-image-format") — prompt for a name on
+  save; `.vif` is effectively today's `.pixie` rebranded. Pairs with the dialog item below.
+- ⬜ **Sweetalert for dialogs** — replace `prompt()`/`confirm()` with SweetAlert2 (name-on-save,
+  clear-confirm, etc.). Prereq for the naming/save flow feeling kid-friendly.
+
+**Editing power** (`notes.md` #18–21, #23, #31)
+- ⬜ **Copy / paste / duplicate within canvas** — clone a selected shape or group. Overlaps the
+  Milestone 2 *Duplicate* item (he'll stamp a flag many times); do them together.
+- ⬜ **Paste from clipboard** — raster paste already works (M0); SVG-off-clipboard tracked in M5.
+- ⬜ **Opacity** — per-item alpha control (slider in the style/thickness UI).
+- ⬜ **Font selector** — a few kid-friendly fonts for the Words tool.
+- ⬜ **Rotate control** — rotation handle on the selection transform overlay (`selection.ts`).
+- ⬜ **Magic wand selector** *(eventually)* — select by region/color.
+
+**Canvas & view** (`notes.md` #33)
+- ⬜ **Zoom** (and likely pan) the canvas — note: bucket/eyedropper/text assume 1:1 project↔board
+  coords (`hidpi="off"`, see M6 DPR); zoom must keep sample coords correct.
+
+**Content / outlines** (`notes.md` #13, #37)
+- ⬜ **Better outline stock** — a stronger library of coloring/outline art. *New feedback.*
+  Ties to M5 "maps as coloring pages" and the "photo → outlined image" ask. Decide: curate more
+  outline SVGs into the bundle vs. build the photo→outline pipeline.
+
+**Fill tuning** (`notes.md` #30) — also partly in M6
+- ⬜ **Flood-fill threshold control** — expose tolerance to the user (M6 lists the morphological
+  gap-close; this is the simpler "let him turn a knob" version).
 
 ---
 

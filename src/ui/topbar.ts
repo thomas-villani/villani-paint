@@ -4,10 +4,15 @@ import { pushHistory, undo, redo } from '../history';
 import { clearSelection, setSelection } from '../selection';
 import {
   bringToFront,
+  bringForward,
+  sendBackward,
   sendToBack,
   groupSelection,
   ungroupSelection,
-  toggleBackground,
+  setBackground,
+  freeBackground,
+  hideSelection,
+  showAll,
 } from '../arrange';
 import { setActiveTool } from '../tools';
 import { saveProject, openProjectFile, exportPNG, exportSVG } from '../scene/serialize';
@@ -46,6 +51,8 @@ export function wireTopbar(): void {
   on('redo', redo);
 
   on('toFront', bringToFront);
+  on('forward', bringForward);
+  on('backward', sendBackward);
   on('toBack', sendToBack);
   on('group', groupSelection);
   on('ungroup', ungroupSelection);
@@ -53,7 +60,10 @@ export function wireTopbar(): void {
   on('save', saveProject);
   on('png', exportPNG);
   on('svg', exportSVG);
-  on('setBg', toggleBackground);
+  on('setBg', setBackground);
+  on('freeBg', freeBackground);
+  on('hide', hideSelection);
+  on('showAll', showAll);
 
   on('open', () => document.getElementById('fileOpen')!.click());
   document.getElementById('fileOpen')!.addEventListener('change', (e) => {

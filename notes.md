@@ -1,10 +1,10 @@
 Phil's first-test feedback (the real spec). Completion tracked here; details in plan.md.
 
 - [ ] When drawing, need to be able to add more strokes to the same "group", and group separate strokes together. _(grouping done; per-stroke drill-in/append pending)_
-- [ ] The fill works pretty good, but it should probably join the shape (unless it was over the background)
-- [ ] Need clearer way to select / hide background, layers, groupings, etc. _(background lock/free + group + z-order done; hide/show pending)_
+- [x] The fill works pretty good, but it should probably join the shape (unless it was over the background) _(bucket now recolors the shape you click inside, edge-to-edge; bare-background clicks still trace a region)_
+- [x] Need clearer way to select / hide background, layers, groupings, etc. _(background set + free/unset, group, z-order, and Hide / Show-all all done)_
 
-- [ ] Need to be able to re-order Z (move forward, move behind, move to back, move to front) _(to-front/to-back done; forward/backward buttons pending)_
+- [x] Need to be able to re-order Z (move forward, move behind, move to back, move to front) _(Front / Forward / Backward / Back all wired)_
 
 - [x] Need more basic shapes to draw other than box, circle, star. Pentagon, hexagon, octagon, six pointed star, seven pointed star, etc. More shapes! _(pentagon/hexagon/octagon + 6- & 7-point star tools added)_
 
@@ -32,6 +32,11 @@ Phil's first-test feedback (the real spec). Completion tracked here; details in 
 
 - [ ] Way to zoom in canvas
 - [ ] How are we persisting the custom stamps and whatnot? Perhaps we can leverage localstorage more
+
+- [ ] USA flag not working (color not working?)
+- [ ] Need better outline stock
+- [ ] Need to save to localstorage as well as to file
+- [ ] 
 ---
 ## Completed
 

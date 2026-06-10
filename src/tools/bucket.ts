@@ -17,7 +17,35 @@ export function createBucketTool(): paper.Tool {
   return tool;
 }
 
+/**
+ * Top-most closed, non-background path the click lands inside — the shape to "join"
+ * (recolor) instead of dropping a standalone blob. Groups/rasters/open paths are skipped
+ * (recoloring a flag group would wreck it); clicking the bare background returns null so
+ * we fall back to a traced region ("unless it was over the background" — notes.md #4).
+ */
+function shapeToRecolor(point: paper.Point): paper.Path | null {
+  const kids = contentLayer.children;
+  for (let i = kids.length - 1; i >= 0; i--) {
+    const it = kids[i];
+    if (!it.visible) continue;
+    if ((it.data as ItemData).background) continue;
+    if (it instanceof paper.Path && it.closed && it.contains(point)) return it;
+  }
+  return null;
+}
+
 function fillAt(point: paper.Point): void {
+  // Fill-joins-shape: if the click is inside an existing shape, just recolor that shape
+  // edge-to-edge rather than leaving a separate fill that can drift off (notes.md #4).
+  const host = shapeToRecolor(point);
+  if (host) {
+    pushHistory();
+    host.fillColor = new paper.Color(state.fillColor);
+    setSelection([host]);
+    setStatus('Colored it in! 🎨');
+    return;
+  }
+
   const cv = document.getElementById('c') as HTMLCanvasElement;
   const W = cv.width;
   const H = cv.height;

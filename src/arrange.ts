@@ -1,5 +1,5 @@
 import paper from 'paper';
-import { contentLayer, type ItemData } from './app';
+import { contentLayer, setStatus, type ItemData } from './app';
 import { pushHistory } from './history';
 import { selected, setSelection, clearSelection, redrawOverlay } from './selection';
 
@@ -78,26 +78,75 @@ export function deleteSelection(): void {
   paper.view.update();
 }
 
-/** Toggle: lock the selection as background, or free existing backgrounds to edit. */
-export function toggleBackground(): void {
+/** Lock the current selection as the background (pinned to the very back, not pickable). */
+export function setBackground(): void {
+  if (!selected.size) {
+    setStatus('Pick a picture first, then tap Background.');
+    return;
+  }
+  pushHistory();
+  for (const i of selected) {
+    (i.data as ItemData).background = true;
+    i.locked = true;
+    i.sendToBack();
+  }
+  pinBackgrounds();
+  clearSelection();
+  paper.view.update();
+}
+
+/**
+ * Un-set every background: make it editable again, ensure it's visible, and select it
+ * so it can immediately be moved or deleted. The escape hatch from set-as-background.
+ */
+export function freeBackground(): void {
+  const bg = contentLayer.children.filter(isBg);
+  if (!bg.length) {
+    setStatus('No background to free yet.');
+    return;
+  }
+  pushHistory();
+  for (const b of bg) {
+    (b.data as ItemData).background = false;
+    b.locked = false;
+    b.visible = true;
+  }
+  setSelection(bg);
+  paper.view.update();
+  setStatus('Background freed — you can move or delete it now.');
+}
+
+/**
+ * Hide the current selection. With nothing selected, toggle the background's visibility
+ * (it can't be picked, so it gets its own no-selection branch). Recover via showAll().
+ */
+export function hideSelection(): void {
   if (selected.size) {
     pushHistory();
-    for (const i of selected) {
-      (i.data as ItemData).background = true;
-      i.locked = true;
-      i.sendToBack();
-    }
-    pinBackgrounds();
+    for (const i of selected) i.visible = false;
     clearSelection();
-  } else {
-    const bg = contentLayer.children.filter(isBg);
-    if (!bg.length) return;
-    pushHistory();
-    for (const b of bg) {
-      (b.data as ItemData).background = false;
-      b.locked = false;
-    }
-    setSelection(bg);
+    paper.view.update();
+    setStatus('Hidden — tap "Show all" to bring it back.');
+    return;
   }
+  const bg = contentLayer.children.filter(isBg);
+  if (!bg.length) {
+    setStatus('Pick something to hide first.');
+    return;
+  }
+  const anyVisible = bg.some((b) => b.visible);
+  pushHistory();
+  for (const b of bg) b.visible = !anyVisible;
   paper.view.update();
+  setStatus(anyVisible ? 'Background hidden.' : 'Background is back!');
+}
+
+/** Reveal every hidden item — the recovery path for Hide. */
+export function showAll(): void {
+  const hidden = contentLayer.children.filter((i) => !i.visible);
+  if (!hidden.length) return;
+  pushHistory();
+  for (const i of hidden) i.visible = true;
+  paper.view.update();
+  setStatus('Everything is showing again.');
 }
