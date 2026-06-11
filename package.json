@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "stamps:fetch": "node scripts/fetch-stamps.mjs",
-    "coloring:build": "node scripts/build-coloring-pages.mjs"
+    "coloring:build": "node scripts/build-coloring-pages.mjs",
+    "coloring-art:fetch": "node scripts/fetch-coloring-art.mjs"
   },
   "dependencies": {
     "paper": "^0.12.18"

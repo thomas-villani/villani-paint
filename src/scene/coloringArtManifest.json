@@ -1,0 +1,72 @@
+[
+  {
+    "category": "Coloring",
+    "name": "Airplane",
+    "file": "coloring-art/coloring/airplane.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Car",
+    "file": "coloring-art/coloring/car.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Dinosaur",
+    "file": "coloring-art/coloring/dinosaur.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Dog",
+    "file": "coloring-art/coloring/dog.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Elephant",
+    "file": "coloring-art/coloring/elephant.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Fire Truck",
+    "file": "coloring-art/coloring/fire-truck.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Lion",
+    "file": "coloring-art/coloring/lion.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Octopus",
+    "file": "coloring-art/coloring/octopus.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Rabbit",
+    "file": "coloring-art/coloring/rabbit.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Rocket",
+    "file": "coloring-art/coloring/rocket.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Saturn",
+    "file": "coloring-art/coloring/saturn.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Shark",
+    "file": "coloring-art/coloring/shark.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Stegosaurus",
+    "file": "coloring-art/coloring/stegosaurus.svg"
+  },
+  {
+    "category": "Coloring",
+    "name": "Train",
+    "file": "coloring-art/coloring/train.svg"
+  }
+]

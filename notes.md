@@ -25,7 +25,7 @@ Phil's first-test feedback (the real spec). Completion tracked here; details in 
 - [ ] How are we persisting the custom stamps and whatnot? Perhaps we can leverage localstorage more
 
 - [x] USA flag not working (color not working?) _(stars were fill-less via `<use>` inheritance paper.js drops; replaced with a self-contained flag SVG. Removed duplicate hand-made Italy/France/Germany/Japan flags too)_
-- [ ] Need better outline stock images
+- [~] Need better outline stock images _(added 14 CC0 line-art coloring pages from PublicDomainVectors — animals/vehicles/sea+space/dinosaurs — under the drawer's "Coloring" tab; `scripts/coloring-art-sources.json` + `npm run coloring-art:fetch`. These are single-outline drawings (not per-region), so a bucket tap **flood-fills** one white area up to the lines, vs. the maps' per-region recolor. Curate more by appending PDV ids. Still want non-outline → broader subjects + photo→outline.)_
 - [ ] Some flag SVGs still not rendering properly - e.g. spain, and some have super narrow lines
 - [ ] Need to save to localstorage as well as to file - what are the limits
 - [ ] Need a "clipper" -- way to delete from existing images, like scissors or something that would also clip a grouping

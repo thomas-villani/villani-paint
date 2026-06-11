@@ -1,0 +1,20 @@
+{
+  "_comment": "Curated CC0 line-art coloring pages. Every entry is hand-picked from PublicDomainVectors (publicdomainvectors.org), released CC0 / public domain. We only bundle clean black-on-white OUTLINE art (few/no fills) so a bucket tap floods one white area up to the lines — see src/scene/coloringArt.ts. The `pdv` id is the number in the item's /download/<id> URL. Re-run `npm run coloring-art:fetch` after editing; existing files are skipped. To add: find an outline item on PDV, confirm it's b/w line art (not a colored cartoon or embedded raster), and append its id here.",
+  "pdvBase": "https://publicdomainvectors.org/download/",
+  "pages": [
+    { "category": "Coloring", "name": "Dog", "pdv": "11794" },
+    { "category": "Coloring", "name": "Lion", "pdv": "23937" },
+    { "category": "Coloring", "name": "Elephant", "pdv": "41464" },
+    { "category": "Coloring", "name": "Rabbit", "pdv": "41466" },
+    { "category": "Coloring", "name": "Car", "pdv": "2552" },
+    { "category": "Coloring", "name": "Airplane", "pdv": "37165" },
+    { "category": "Coloring", "name": "Fire Truck", "pdv": "19110" },
+    { "category": "Coloring", "name": "Train", "pdv": "3576" },
+    { "category": "Coloring", "name": "Octopus", "pdv": "18018" },
+    { "category": "Coloring", "name": "Shark", "pdv": "1662" },
+    { "category": "Coloring", "name": "Rocket", "pdv": "57165" },
+    { "category": "Coloring", "name": "Saturn", "pdv": "60741" },
+    { "category": "Coloring", "name": "Dinosaur", "pdv": "31524" },
+    { "category": "Coloring", "name": "Stegosaurus", "pdv": "31542" }
+  ]
+}

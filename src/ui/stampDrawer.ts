@@ -2,6 +2,7 @@ import { setStatus } from '../app';
 import { STARTER_STAMPS, getMyStamps, addStampFromSelection, placeStamp, renderStampThumb } from '../scene/stamps';
 import { SVG_STAMPS, placeSvgStamp } from '../scene/stampLibrary';
 import { COLORING_PAGES, placeColoringPage } from '../scene/coloringPages';
+import { COLORING_ART, placeColoringArt } from '../scene/coloringArt';
 
 /**
  * The stamp browser: category tabs + a name search over the whole bundled set, with
@@ -17,7 +18,7 @@ interface DrawerItem {
 }
 
 /** Preferred tab order; anything else falls in after, alphabetically. */
-const CATEGORY_ORDER = ['Mine', 'Shapes', 'Flags', 'Animals', 'Food', 'Vehicles', 'Plants', 'Maps'];
+const CATEGORY_ORDER = ['Mine', 'Shapes', 'Flags', 'Animals', 'Food', 'Vehicles', 'Plants', 'Coloring', 'Maps'];
 
 let activeCat = 'Shapes';
 let query = '';
@@ -72,6 +73,22 @@ function buildItems(): DrawerItem[] {
         return img;
       },
       place: () => placeColoringPage(pg),
+    });
+  }
+
+  for (const pg of COLORING_ART) {
+    items.push({
+      category: pg.category, // 'Coloring'
+      name: pg.name,
+      makeThumb: () => {
+        const img = document.createElement('img');
+        img.src = pg.url;
+        img.loading = 'lazy';
+        img.alt = pg.name;
+        img.draggable = false;
+        return img;
+      },
+      place: () => placeColoringArt(pg),
     });
   }
 

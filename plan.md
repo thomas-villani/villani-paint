@@ -16,11 +16,33 @@ Guiding stars, when a decision is ambiguous: **P2** (everything stays grabbable)
 - **Where we are:** Milestone 0 ✅ done. **Milestone 1 ✅ closed** — fill-joins-shape (recolor),
   forward/backward z-order, background free/unset + hide/show all landed this session. Milestone 5
   🚧 started early — bundled SVG stamp pack (OpenMoji + Commons) with a categorized, searchable
-  browser. *Next candidates:* the USA-flag bug (Known bugs), then M2 (stamps fully alive) or the
-  persistence backlog.
+  browser, **plus the dedicated map coloring-page flow** (World + 6 continents + US states; one
+  colorable path per region — see M5). *Next candidates:* M2 (stamps fully alive) or the
+  persistence backlog. (USA-flag bug is fixed — see Known bugs.)
 - **Reference prototype:** `pixie-studio.html` (kept in repo; source of the ported algorithms).
 
-Legend: ✅ done · 🚧 in progress · ⬜ not started · ⛔ deliberately deferred
+Legend: ✅ done · 🚧 in progress · ⬜ not started · ⛔ deliberately deferred · 🔒 blocked on deployment rework
+
+### 🔒 Blocked on deployment rework (needs secrets / a backend)
+
+We deploy as a **static** site on GitHub Pages, so there is **no server to hold API keys**.
+Anything that calls a keyed third-party API (serper.dev image search, Gemini image
+generation, any future moderated/web search) cannot ship until we **rework the deployment**
+to add a key-holding proxy — a Cloudflare Worker / Vercel function (keeps the site static)
+or a small companion server (Tellu's model). Until then these are **🔒 deferred**, *not*
+cancelled. Affected: M5 *Live moderated search + caching*, any Gemini-gen coloring-page /
+photo→outline path. (Client-side-only CV approaches to photo→outline are *not* blocked.)
+
+**Design notes captured for when we revisit (from the 2026-06-11 spike on Tellu's recipe):**
+- Tellu's proven-safe pattern: `POST google.serper.dev/images` with `safe:'active'`, then a
+  **server-side domain blocklist** (shopping / stock-photo / social) takes the top few; the
+  search query is **LLM-authored** (specific, + keywords) rather than raw kid text. Gemini
+  (`gemini-3.1-flash-image-preview`, kid-friendly **style prefix**, base64 PNG back). **All
+  keyed calls go through the proxy** — the browser never sees a key.
+- **Likely inversion for a *paint* app:** Gemini-generated **coloring-book line art**
+  ("make a coloring page of…") is probably the *primary* path (it yields colorable outlines
+  directly + serves the photo→outline ask), with photo search *secondary* (drop-as-stamp /
+  trace). Decide modality lead via a manual quality test once the proxy exists.
 
 ### Known bugs (triage first)
 
@@ -128,6 +150,8 @@ Amplify his own marks; **no open generation**.
 - ⬜ **Neaten-this-shape** — straighten borders, even out a hand-drawn star
 - ⬜ **Color-inside-my-lines** — the bucket, but AI-assisted on loose scribbles
 - Keep every feature on the *amplify* side of the line.
+- *Note:* if any amplify feature is implemented via a **keyed API** (vs. client-side
+  geometry/ML), it inherits the 🔒 deployment-rework blocker (see Status snapshot).
 
 ---
 
@@ -142,12 +166,30 @@ Amplify his own marks; **no open generation**.
   (no live web queries — that's the walled garden). Two thumbnail kinds: poly (canvas) + SVG (`<img>`).
 - 🚧 **Better selector/browser UI** — current tabs+search is the v1; richer browsing (bigger
   previews, recents, favorites) is wanted (user note).
-- ⬜ **Maps as coloring pages, not stamps** — world/europe maps are bundled as stamps for now
-  (heavy: world ≈ 1 MB). They really want a dedicated *coloring-page / background* flow
-  (`notes.md`: "pre-built coloring pages"). Likely place-as-background + the fill tool.
-- ⬜ **Live moderated search + caching** — kid-facing search routed through Tom's moderated tool
-  (Tellu), results cached (IndexedDB / service worker). Deliberately *after* the bundle. Tracks
-  `notes.md` "Eventually: web search for templates / clipart".
+- ✅ **Maps as coloring pages, not stamps** — shipped as a dedicated **coloring-page flow**
+  (replaced the heavy map *stamps*). Build-time generator `scripts/build-coloring-pages.mjs`
+  (d3-geo + topojson-client + world-atlas/us-atlas) projects TopoJSON → `public/coloring/*.svg`,
+  one `<path data-name>` per region, + `src/scene/coloringManifest.json`; `npm run coloring:build`.
+  Pages: World, 6 continents, US states (continent grouping from `scripts/country-continents.json`).
+  `scene/coloringPages.ts` drops a page scale-to-fill as an editable group (`kind:'coloring'`);
+  the bucket (`bucket.ts` `regionInGroup`) drills in so a tap recolors ONE country/state
+  edge-to-edge. Headless paper+jsdom regression test (`scene/coloringPages.test.ts`). *Antarctica
+  dropped; Oceania sparse at 110m.*
+- ✅ **Line-art coloring pages (broad subjects)** — 14 curated **CC0** outline drawings from
+  **PublicDomainVectors** (animals / vehicles / sea & space / dinosaurs), fetched by
+  `scripts/fetch-coloring-art.mjs` from `scripts/coloring-art-sources.json` →
+  `public/coloring-art/`, manifest `src/scene/coloringArtManifest.json`; `npm run coloring-art:fetch`
+  (outputs committed, CI never re-fetches — PDV is dev-only). These are single-outline drawings,
+  *not* per-region, so `scene/coloringArt.ts` drops them `kind:'lineart'`, which the bucket does
+  **not** special-case → a tap **flood-fills** the white area up to the lines (the classic
+  coloring-book bucket, M0). Surfaced in the drawer's new **"Coloring"** tab. *Curate more by
+  appending PDV ids + re-running. Other CC0 sources rejected for scripting: OpenClipart (dead API),
+  freesvg.org (JS-gated downloads).* Follow-ups (photo→outline) stay in backlog.
+- 🔒 **Live moderated / AI search + caching** — kid-facing search (serper.dev image search +
+  Gemini line-art generation, Tellu's child-safe recipe), results cached (IndexedDB / service
+  worker). **Blocked on deployment rework** — needs a key-holding proxy (no server today; see the
+  🔒 callout in Status snapshot for the full design notes). Tracks `notes.md` "Eventually: web
+  search for templates / clipart". Deliberately *after* the bundle regardless.
 - ⬜ Capture **SVG off the clipboard** when present (PowerPoint copies arrive editable)
 
 ---
@@ -199,9 +241,9 @@ Grouped by theme; pull from here when picking a session's task.
   coords (`hidpi="off"`, see M6 DPR); zoom must keep sample coords correct.
 
 **Content / outlines** (`notes.md` #13, #37)
-- ⬜ **Better outline stock** — a stronger library of coloring/outline art. *New feedback.*
-  Ties to M5 "maps as coloring pages" and the "photo → outlined image" ask. Decide: curate more
-  outline SVGs into the bundle vs. build the photo→outline pipeline.
+- 🚧 **Better outline stock** — a stronger library of coloring/outline art. *New feedback.*
+  First pass done: 14 CC0 line-art pages bundled under M5's "Line-art coloring pages". Remaining:
+  grow the curated set (append PDV ids) and/or build the **photo → outlined image** pipeline.
 
 **Fill tuning** (`notes.md` #30) — also partly in M6
 - ⬜ **Flood-fill threshold control** — expose tolerance to the user (M6 lists the morphological
