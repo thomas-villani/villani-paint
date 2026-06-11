@@ -17,18 +17,40 @@ export function createBucketTool(): paper.Tool {
   return tool;
 }
 
+/** Deepest region path inside a group (e.g. one country of a coloring page) at the point. */
+function regionInGroup(group: paper.Group, point: paper.Point): paper.PathItem | null {
+  const kids = group.children;
+  for (let i = kids.length - 1; i >= 0; i--) {
+    const it = kids[i];
+    if (!it.visible) continue;
+    if (it instanceof paper.Group) {
+      const r = regionInGroup(it, point);
+      if (r) return r;
+    } else if (it instanceof paper.PathItem && it.contains(point)) {
+      return it; // Path or CompoundPath (countries with islands) — both recolor cleanly
+    }
+  }
+  return null;
+}
+
 /**
  * Top-most closed, non-background path the click lands inside — the shape to "join"
- * (recolor) instead of dropping a standalone blob. Groups/rasters/open paths are skipped
- * (recoloring a flag group would wreck it); clicking the bare background returns null so
- * we fall back to a traced region ("unless it was over the background" — notes.md #4).
+ * (recolor) instead of dropping a standalone blob. Coloring-page groups are special-cased:
+ * we drill in to recolor the single region (country/state) clicked. Other groups/rasters/open
+ * paths are skipped (recoloring a flag group would wreck it); clicking the bare background
+ * returns null so we fall back to a traced region ("unless it was over the background" — notes.md #4).
  */
-function shapeToRecolor(point: paper.Point): paper.Path | null {
+function shapeToRecolor(point: paper.Point): paper.PathItem | null {
   const kids = contentLayer.children;
   for (let i = kids.length - 1; i >= 0; i--) {
     const it = kids[i];
     if (!it.visible) continue;
     if ((it.data as ItemData).background) continue;
+    if (it instanceof paper.Group && (it.data as ItemData).kind === 'coloring') {
+      const r = regionInGroup(it, point);
+      if (r) return r;
+      continue; // clicked off the page's regions — let lower items have a turn
+    }
     if (it instanceof paper.Path && it.closed && it.contains(point)) return it;
   }
   return null;

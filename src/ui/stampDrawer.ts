@@ -1,6 +1,7 @@
 import { setStatus } from '../app';
 import { STARTER_STAMPS, getMyStamps, addStampFromSelection, placeStamp, renderStampThumb } from '../scene/stamps';
 import { SVG_STAMPS, placeSvgStamp } from '../scene/stampLibrary';
+import { COLORING_PAGES, placeColoringPage } from '../scene/coloringPages';
 
 /**
  * The stamp browser: category tabs + a name search over the whole bundled set, with
@@ -55,6 +56,22 @@ function buildItems(): DrawerItem[] {
         return img;
       },
       place: () => placeSvgStamp(st),
+    });
+  }
+
+  for (const pg of COLORING_PAGES) {
+    items.push({
+      category: pg.category, // 'Maps'
+      name: pg.name,
+      makeThumb: () => {
+        const img = document.createElement('img');
+        img.src = pg.url;
+        img.loading = 'lazy';
+        img.alt = pg.name;
+        img.draggable = false;
+        return img;
+      },
+      place: () => placeColoringPage(pg),
     });
   }
 

@@ -1,0 +1,42 @@
+[
+  {
+    "category": "Maps",
+    "name": "World",
+    "file": "coloring/world.svg"
+  },
+  {
+    "category": "Maps",
+    "name": "Africa",
+    "file": "coloring/africa.svg"
+  },
+  {
+    "category": "Maps",
+    "name": "Europe",
+    "file": "coloring/europe.svg"
+  },
+  {
+    "category": "Maps",
+    "name": "Asia",
+    "file": "coloring/asia.svg"
+  },
+  {
+    "category": "Maps",
+    "name": "North America",
+    "file": "coloring/north-america.svg"
+  },
+  {
+    "category": "Maps",
+    "name": "South America",
+    "file": "coloring/south-america.svg"
+  },
+  {
+    "category": "Maps",
+    "name": "Oceania",
+    "file": "coloring/oceania.svg"
+  },
+  {
+    "category": "Maps",
+    "name": "United States",
+    "file": "coloring/united-states.svg"
+  }
+]

@@ -16,13 +16,15 @@ export type Hex = string;
 
 export interface ItemData {
   /** What kind of thing this is, for behavior & serialization. */
-  kind?: 'stroke' | 'shape' | 'line' | 'text' | 'image' | 'fill' | 'stamp';
+  kind?: 'stroke' | 'shape' | 'line' | 'text' | 'image' | 'fill' | 'stamp' | 'coloring';
   /** Dashed stroke (kid "dotted line" toggle). */
   dash?: boolean;
   /** Pinned-to-bottom background: skips hit-testing until freed. */
   background?: boolean;
   /** Display name for saved stamps. */
   stampName?: string;
+  /** Display name for a placed coloring page. */
+  pageName?: string;
 }
 
 export interface AppState {

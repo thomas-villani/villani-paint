@@ -72,10 +72,6 @@
     { "category": "Flags", "name": "Denmark", "commons": "Flag_of_Denmark.svg" },
     { "category": "Flags", "name": "Netherlands", "commons": "Flag_of_the_Netherlands.svg" },
     { "category": "Flags", "name": "Switzerland", "commons": "Flag_of_Switzerland.svg" },
-    { "category": "Flags", "name": "Greece", "commons": "Flag_of_Greece.svg" },
-
-    { "category": "Maps", "name": "World", "commons": "BlankMap-World.svg" },
-    { "category": "Maps", "name": "Europe", "commons": "Blank_map_of_Europe.svg" },
-    { "category": "Maps", "name": "United States", "commons": "Blank_US_Map_(states_only).svg" }
+    { "category": "Flags", "name": "Greece", "commons": "Flag_of_Greece.svg" }
   ]
 }
