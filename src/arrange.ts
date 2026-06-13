@@ -70,6 +70,48 @@ export function sendBackward(): void {
   });
 }
 
+// ---- copy / paste ---------------------------------------------------------
+// An in-app clipboard of exported JSON. JSON (not clone()) so the contents
+// survive a Clear/undo and keep each item's data.kind through the round-trip.
+
+let clipboard: string[] = [];
+
+/** Whether there's anything on the in-app shape clipboard. */
+export function hasClipboard(): boolean {
+  return clipboard.length > 0;
+}
+
+export function copySelection(): void {
+  if (!selected.size) {
+    setStatus('Pick something to copy first.');
+    return;
+  }
+  clipboard = [...selected].map((i) => i.exportJSON());
+  setStatus(`Copied ${selected.size} thing${selected.size === 1 ? '' : 's'}! Tap Paste to drop a copy.`);
+}
+
+export function pasteSelection(): void {
+  if (!clipboard.length) {
+    setStatus('Copy something first, then paste.');
+    return;
+  }
+  pushHistory();
+  contentLayer.activate();
+  const fresh: paper.Item[] = [];
+  for (const json of clipboard) {
+    const it = contentLayer.importJSON(json) as paper.Item | null;
+    if (!it) continue;
+    if (it.parent !== contentLayer) contentLayer.addChild(it);
+    (it.data as ItemData).background = false; // a paste is always free, never the pinned bg
+    it.locked = false;
+    it.translate(new paper.Point(24, 24)); // offset so the copy is visibly distinct
+    fresh.push(it);
+  }
+  setSelection(fresh);
+  paper.view.update();
+  setStatus(`Pasted ${fresh.length} thing${fresh.length === 1 ? '' : 's'}!`);
+}
+
 export function deleteSelection(): void {
   if (!selected.size) return;
   pushHistory();

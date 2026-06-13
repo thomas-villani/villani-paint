@@ -12,11 +12,18 @@ export const selected = new Set<paper.Item>();
 const GRAPE = '#6C4AB6';
 const HANDLE_HIT = 10;
 
-export type HandleKey = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w';
+export type HandleKey = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'rotate';
 
 interface Handle {
   key: HandleKey;
   point: paper.Point;
+}
+
+const ROTATE_OFFSET = 28; // how far the rotate knob floats above the box's top edge
+
+/** Where the rotate knob sits, given the (already expanded) selection box. */
+function rotateKnobPoint(box: paper.Rectangle): paper.Point {
+  return new paper.Point((box.left + box.right) / 2, box.top - ROTATE_OFFSET);
 }
 
 /** Union bounds of the current selection, or null when nothing is selected. */
@@ -65,6 +72,16 @@ export function redrawOverlay(): void {
     sq.strokeColor = new paper.Color(GRAPE);
     sq.strokeWidth = 2;
   }
+  // Rotate knob: a round handle floating above the box on a short stem.
+  const knob = rotateKnobPoint(box);
+  const topMid = new paper.Point((box.left + box.right) / 2, box.top);
+  const stem = new paper.Path.Line(topMid, knob);
+  stem.strokeColor = new paper.Color(GRAPE);
+  stem.strokeWidth = 1.5;
+  const dot = new paper.Path.Circle(knob, 7);
+  dot.fillColor = new paper.Color('#fff');
+  dot.strokeColor = new paper.Color(GRAPE);
+  dot.strokeWidth = 2;
   contentLayer.activate();
   paper.view.update();
 }
@@ -74,6 +91,7 @@ export function handleAt(point: paper.Point): HandleKey | null {
   const b = selectionBounds();
   if (!b) return null;
   const box = b.expand(8);
+  if (rotateKnobPoint(box).getDistance(point) <= HANDLE_HIT) return 'rotate';
   for (const h of handlePoints(box)) {
     if (h.point.getDistance(point) <= HANDLE_HIT) return h.key;
   }
@@ -179,5 +197,35 @@ export function updateResize(session: ResizeSession, point: paper.Point): void {
   for (const item of selected) item.scale(fx, fy, anchor);
   session.appliedX = targetX;
   session.appliedY = targetY;
+  redrawOverlay();
+}
+
+// ---- rotate ---------------------------------------------------------------
+// Spin every selected item around a single fixed center (the selection box
+// center at drag start). We rotate by the delta angle each move so the spin
+// tracks the pointer without drift as the axis-aligned bounds change.
+
+interface RotateSession {
+  center: paper.Point;
+  lastAngle: number;
+}
+
+export function beginRotate(): RotateSession | null {
+  const b = selectionBounds();
+  if (!b) return null;
+  return { center: b.center.clone(), lastAngle: NaN };
+}
+
+export function updateRotate(session: RotateSession, point: paper.Point): void {
+  const v = point.subtract(session.center);
+  if (v.length < 1) return; // pointer on top of the center — angle is meaningless
+  const angle = v.angle; // degrees, Paper convention, in (-180, 180]
+  if (!Number.isNaN(session.lastAngle)) {
+    let delta = angle - session.lastAngle;
+    if (delta > 180) delta -= 360; // unwrap across the ±180 seam so we don't whip around
+    else if (delta < -180) delta += 360;
+    for (const item of selected) item.rotate(delta, session.center);
+  }
+  session.lastAngle = angle;
   redrawOverlay();
 }

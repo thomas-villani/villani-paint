@@ -3,6 +3,7 @@ import { STARTER_STAMPS, getMyStamps, addStampFromSelection, placeStamp, renderS
 import { SVG_STAMPS, placeSvgStamp } from '../scene/stampLibrary';
 import { COLORING_PAGES, placeColoringPage } from '../scene/coloringPages';
 import { COLORING_ART, placeColoringArt } from '../scene/coloringArt';
+import { promptKid } from './dialogs';
 
 /**
  * The stamp browser: category tabs + a name search over the whole bundled set, with
@@ -182,8 +183,11 @@ export function buildStampDrawer(): void {
 
 export function initSaveStamp(): void {
   const btn = document.getElementById('saveStamp')!;
-  btn.addEventListener('click', () => {
-    const name = prompt('Name your stamp:', 'My stamp ' + (getMyStamps().length + 1));
+  btn.addEventListener('click', async () => {
+    const name = await promptKid({
+      title: 'Name your stamp',
+      value: 'My stamp ' + (getMyStamps().length + 1),
+    });
     if (name === null) return;
     if (addStampFromSelection(name || 'My stamp')) {
       activeCat = 'Mine';

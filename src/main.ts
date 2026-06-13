@@ -8,7 +8,14 @@ import { buildStampDrawer, initSaveStamp } from './ui/stampDrawer';
 import { wireTopbar } from './ui/topbar';
 import { initTextEditing } from './tools/text';
 import { undo, redo } from './history';
-import { deleteSelection, groupSelection, ungroupSelection } from './arrange';
+import {
+  deleteSelection,
+  groupSelection,
+  ungroupSelection,
+  copySelection,
+  pasteSelection,
+  hasClipboard,
+} from './arrange';
 import { selected } from './selection';
 
 const canvas = document.getElementById('c') as HTMLCanvasElement;
@@ -45,6 +52,12 @@ function initKeyboard(): void {
       e.preventDefault();
       if (e.shiftKey) ungroupSelection();
       else groupSelection();
+    } else if (mod && e.key.toLowerCase() === 'c' && selected.size) {
+      e.preventDefault();
+      copySelection();
+    } else if (mod && e.key.toLowerCase() === 'v' && hasClipboard()) {
+      e.preventDefault();
+      pasteSelection();
     }
   });
 }

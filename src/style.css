@@ -4,6 +4,16 @@
   --ink:#33304a; --paper:#ffffff; --panel:#ffffff; --line:#e3e0f0;
   --shadow:0 4px 0 rgba(85,58,145,.18), 0 8px 18px rgba(85,58,145,.12);
 }
+/* SweetAlert2 dialogs, themed to match the toolbar (see src/ui/dialogs.ts) */
+.kid-swal{
+  font-family:"Fredoka",system-ui,"Comic Sans MS",sans-serif;
+  border-radius:18px; box-shadow:var(--shadow); color:var(--ink);
+}
+.kid-swal .swal2-title{color:var(--ink)}
+.kid-swal .swal2-styled{border-radius:12px; font-weight:600}
+.kid-swal .swal2-input{border-radius:12px; border:2px solid var(--line)}
+.kid-swal .swal2-input:focus{border-color:var(--grape); box-shadow:none}
+
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{

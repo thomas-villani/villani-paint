@@ -71,8 +71,153 @@
   },
   {
     "category": "Flags",
+    "name": "Afghanistan",
+    "file": "stamps/flags/afghanistan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Albania",
+    "file": "stamps/flags/albania.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Algeria",
+    "file": "stamps/flags/algeria.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Andorra",
+    "file": "stamps/flags/andorra.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Angola",
+    "file": "stamps/flags/angola.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Antigua and Barbuda",
+    "file": "stamps/flags/antigua-and-barbuda.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Argentina",
+    "file": "stamps/flags/argentina.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Armenia",
+    "file": "stamps/flags/armenia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Australia",
+    "file": "stamps/flags/australia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Austria",
+    "file": "stamps/flags/austria.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Azerbaijan",
+    "file": "stamps/flags/azerbaijan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Bahamas",
+    "file": "stamps/flags/bahamas.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Bahrain",
+    "file": "stamps/flags/bahrain.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Bangladesh",
+    "file": "stamps/flags/bangladesh.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Barbados",
+    "file": "stamps/flags/barbados.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Belarus",
+    "file": "stamps/flags/belarus.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Belgium",
+    "file": "stamps/flags/belgium.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Belize",
+    "file": "stamps/flags/belize.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Benin",
+    "file": "stamps/flags/benin.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Bhutan",
+    "file": "stamps/flags/bhutan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Bolivia",
+    "file": "stamps/flags/bolivia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Bosnia and Herzegovina",
+    "file": "stamps/flags/bosnia-and-herzegovina.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Botswana",
+    "file": "stamps/flags/botswana.svg"
+  },
+  {
+    "category": "Flags",
     "name": "Brazil",
     "file": "stamps/flags/brazil.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Brunei",
+    "file": "stamps/flags/brunei.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Bulgaria",
+    "file": "stamps/flags/bulgaria.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Burkina Faso",
+    "file": "stamps/flags/burkina-faso.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Burundi",
+    "file": "stamps/flags/burundi.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Cambodia",
+    "file": "stamps/flags/cambodia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Cameroon",
+    "file": "stamps/flags/cameroon.svg"
   },
   {
     "category": "Flags",
@@ -81,8 +226,143 @@
   },
   {
     "category": "Flags",
+    "name": "Cape Verde",
+    "file": "stamps/flags/cape-verde.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Central African Republic",
+    "file": "stamps/flags/central-african-republic.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Chad",
+    "file": "stamps/flags/chad.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Chile",
+    "file": "stamps/flags/chile.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "China",
+    "file": "stamps/flags/china.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Colombia",
+    "file": "stamps/flags/colombia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Comoros",
+    "file": "stamps/flags/comoros.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Congo (DR)",
+    "file": "stamps/flags/congo-dr.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Congo (Republic)",
+    "file": "stamps/flags/congo-republic.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Costa Rica",
+    "file": "stamps/flags/costa-rica.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Croatia",
+    "file": "stamps/flags/croatia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Cuba",
+    "file": "stamps/flags/cuba.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Cyprus",
+    "file": "stamps/flags/cyprus.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Czechia",
+    "file": "stamps/flags/czechia.svg"
+  },
+  {
+    "category": "Flags",
     "name": "Denmark",
     "file": "stamps/flags/denmark.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Djibouti",
+    "file": "stamps/flags/djibouti.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Dominica",
+    "file": "stamps/flags/dominica.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Dominican Republic",
+    "file": "stamps/flags/dominican-republic.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Ecuador",
+    "file": "stamps/flags/ecuador.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Egypt",
+    "file": "stamps/flags/egypt.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "El Salvador",
+    "file": "stamps/flags/el-salvador.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Equatorial Guinea",
+    "file": "stamps/flags/equatorial-guinea.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Eritrea",
+    "file": "stamps/flags/eritrea.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Estonia",
+    "file": "stamps/flags/estonia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Eswatini",
+    "file": "stamps/flags/eswatini.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Ethiopia",
+    "file": "stamps/flags/ethiopia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Fiji",
+    "file": "stamps/flags/fiji.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Finland",
+    "file": "stamps/flags/finland.svg"
   },
   {
     "category": "Flags",
@@ -91,8 +371,28 @@
   },
   {
     "category": "Flags",
+    "name": "Gabon",
+    "file": "stamps/flags/gabon.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Gambia",
+    "file": "stamps/flags/gambia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Georgia",
+    "file": "stamps/flags/georgia.svg"
+  },
+  {
+    "category": "Flags",
     "name": "Germany",
     "file": "stamps/flags/germany.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Ghana",
+    "file": "stamps/flags/ghana.svg"
   },
   {
     "category": "Flags",
@@ -101,8 +401,78 @@
   },
   {
     "category": "Flags",
+    "name": "Grenada",
+    "file": "stamps/flags/grenada.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Guatemala",
+    "file": "stamps/flags/guatemala.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Guinea",
+    "file": "stamps/flags/guinea.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Guinea-Bissau",
+    "file": "stamps/flags/guinea-bissau.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Guyana",
+    "file": "stamps/flags/guyana.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Haiti",
+    "file": "stamps/flags/haiti.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Honduras",
+    "file": "stamps/flags/honduras.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Hungary",
+    "file": "stamps/flags/hungary.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Iceland",
+    "file": "stamps/flags/iceland.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "India",
+    "file": "stamps/flags/india.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Indonesia",
+    "file": "stamps/flags/indonesia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Iran",
+    "file": "stamps/flags/iran.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Iraq",
+    "file": "stamps/flags/iraq.svg"
+  },
+  {
+    "category": "Flags",
     "name": "Ireland",
     "file": "stamps/flags/ireland.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Israel",
+    "file": "stamps/flags/israel.svg"
   },
   {
     "category": "Flags",
@@ -111,8 +481,143 @@
   },
   {
     "category": "Flags",
+    "name": "Ivory Coast",
+    "file": "stamps/flags/ivory-coast.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Jamaica",
+    "file": "stamps/flags/jamaica.svg"
+  },
+  {
+    "category": "Flags",
     "name": "Japan",
     "file": "stamps/flags/japan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Jordan",
+    "file": "stamps/flags/jordan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Kazakhstan",
+    "file": "stamps/flags/kazakhstan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Kenya",
+    "file": "stamps/flags/kenya.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Kiribati",
+    "file": "stamps/flags/kiribati.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Kosovo",
+    "file": "stamps/flags/kosovo.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Kuwait",
+    "file": "stamps/flags/kuwait.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Kyrgyzstan",
+    "file": "stamps/flags/kyrgyzstan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Laos",
+    "file": "stamps/flags/laos.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Latvia",
+    "file": "stamps/flags/latvia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Lebanon",
+    "file": "stamps/flags/lebanon.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Lesotho",
+    "file": "stamps/flags/lesotho.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Liberia",
+    "file": "stamps/flags/liberia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Libya",
+    "file": "stamps/flags/libya.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Liechtenstein",
+    "file": "stamps/flags/liechtenstein.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Lithuania",
+    "file": "stamps/flags/lithuania.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Luxembourg",
+    "file": "stamps/flags/luxembourg.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Madagascar",
+    "file": "stamps/flags/madagascar.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Malawi",
+    "file": "stamps/flags/malawi.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Malaysia",
+    "file": "stamps/flags/malaysia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Maldives",
+    "file": "stamps/flags/maldives.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Mali",
+    "file": "stamps/flags/mali.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Malta",
+    "file": "stamps/flags/malta.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Marshall Islands",
+    "file": "stamps/flags/marshall-islands.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Mauritania",
+    "file": "stamps/flags/mauritania.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Mauritius",
+    "file": "stamps/flags/mauritius.svg"
   },
   {
     "category": "Flags",
@@ -121,13 +626,288 @@
   },
   {
     "category": "Flags",
+    "name": "Micronesia",
+    "file": "stamps/flags/micronesia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Moldova",
+    "file": "stamps/flags/moldova.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Monaco",
+    "file": "stamps/flags/monaco.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Mongolia",
+    "file": "stamps/flags/mongolia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Montenegro",
+    "file": "stamps/flags/montenegro.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Morocco",
+    "file": "stamps/flags/morocco.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Mozambique",
+    "file": "stamps/flags/mozambique.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Myanmar",
+    "file": "stamps/flags/myanmar.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Namibia",
+    "file": "stamps/flags/namibia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Nauru",
+    "file": "stamps/flags/nauru.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Nepal",
+    "file": "stamps/flags/nepal.svg"
+  },
+  {
+    "category": "Flags",
     "name": "Netherlands",
     "file": "stamps/flags/netherlands.svg"
   },
   {
     "category": "Flags",
+    "name": "New Zealand",
+    "file": "stamps/flags/new-zealand.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Nicaragua",
+    "file": "stamps/flags/nicaragua.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Niger",
+    "file": "stamps/flags/niger.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Nigeria",
+    "file": "stamps/flags/nigeria.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "North Korea",
+    "file": "stamps/flags/north-korea.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "North Macedonia",
+    "file": "stamps/flags/north-macedonia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Norway",
+    "file": "stamps/flags/norway.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Oman",
+    "file": "stamps/flags/oman.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Pakistan",
+    "file": "stamps/flags/pakistan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Palau",
+    "file": "stamps/flags/palau.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Palestine",
+    "file": "stamps/flags/palestine.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Panama",
+    "file": "stamps/flags/panama.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Papua New Guinea",
+    "file": "stamps/flags/papua-new-guinea.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Paraguay",
+    "file": "stamps/flags/paraguay.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Peru",
+    "file": "stamps/flags/peru.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Philippines",
+    "file": "stamps/flags/philippines.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Poland",
+    "file": "stamps/flags/poland.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Portugal",
+    "file": "stamps/flags/portugal.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Qatar",
+    "file": "stamps/flags/qatar.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Romania",
+    "file": "stamps/flags/romania.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Russia",
+    "file": "stamps/flags/russia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Rwanda",
+    "file": "stamps/flags/rwanda.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Saint Kitts and Nevis",
+    "file": "stamps/flags/saint-kitts-and-nevis.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Saint Lucia",
+    "file": "stamps/flags/saint-lucia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Saint Vincent and the Grenadines",
+    "file": "stamps/flags/saint-vincent-and-the-grenadines.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Samoa",
+    "file": "stamps/flags/samoa.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "San Marino",
+    "file": "stamps/flags/san-marino.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Sao Tome and Principe",
+    "file": "stamps/flags/sao-tome-and-principe.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Saudi Arabia",
+    "file": "stamps/flags/saudi-arabia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Senegal",
+    "file": "stamps/flags/senegal.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Serbia",
+    "file": "stamps/flags/serbia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Seychelles",
+    "file": "stamps/flags/seychelles.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Sierra Leone",
+    "file": "stamps/flags/sierra-leone.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Singapore",
+    "file": "stamps/flags/singapore.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Slovakia",
+    "file": "stamps/flags/slovakia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Slovenia",
+    "file": "stamps/flags/slovenia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Solomon Islands",
+    "file": "stamps/flags/solomon-islands.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Somalia",
+    "file": "stamps/flags/somalia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "South Africa",
+    "file": "stamps/flags/south-africa.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "South Korea",
+    "file": "stamps/flags/south-korea.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "South Sudan",
+    "file": "stamps/flags/south-sudan.svg"
+  },
+  {
+    "category": "Flags",
     "name": "Spain",
     "file": "stamps/flags/spain.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Sri Lanka",
+    "file": "stamps/flags/sri-lanka.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Sudan",
+    "file": "stamps/flags/sudan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Suriname",
+    "file": "stamps/flags/suriname.svg"
   },
   {
     "category": "Flags",
@@ -141,6 +921,86 @@
   },
   {
     "category": "Flags",
+    "name": "Syria",
+    "file": "stamps/flags/syria.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Taiwan",
+    "file": "stamps/flags/taiwan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Tajikistan",
+    "file": "stamps/flags/tajikistan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Tanzania",
+    "file": "stamps/flags/tanzania.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Thailand",
+    "file": "stamps/flags/thailand.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Timor-Leste",
+    "file": "stamps/flags/timor-leste.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Togo",
+    "file": "stamps/flags/togo.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Tonga",
+    "file": "stamps/flags/tonga.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Trinidad and Tobago",
+    "file": "stamps/flags/trinidad-and-tobago.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Tunisia",
+    "file": "stamps/flags/tunisia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Turkey",
+    "file": "stamps/flags/turkey.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Turkmenistan",
+    "file": "stamps/flags/turkmenistan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Tuvalu",
+    "file": "stamps/flags/tuvalu.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Uganda",
+    "file": "stamps/flags/uganda.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Ukraine",
+    "file": "stamps/flags/ukraine.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "United Arab Emirates",
+    "file": "stamps/flags/united-arab-emirates.svg"
+  },
+  {
+    "category": "Flags",
     "name": "United Kingdom",
     "file": "stamps/flags/united-kingdom.svg"
   },
@@ -148,6 +1008,51 @@
     "category": "Flags",
     "name": "United States",
     "file": "stamps/flags/united-states.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Uruguay",
+    "file": "stamps/flags/uruguay.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Uzbekistan",
+    "file": "stamps/flags/uzbekistan.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Vanuatu",
+    "file": "stamps/flags/vanuatu.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Vatican City",
+    "file": "stamps/flags/vatican-city.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Venezuela",
+    "file": "stamps/flags/venezuela.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Vietnam",
+    "file": "stamps/flags/vietnam.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Yemen",
+    "file": "stamps/flags/yemen.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Zambia",
+    "file": "stamps/flags/zambia.svg"
+  },
+  {
+    "category": "Flags",
+    "name": "Zimbabwe",
+    "file": "stamps/flags/zimbabwe.svg"
   },
   {
     "category": "Food",

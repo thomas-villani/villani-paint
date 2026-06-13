@@ -68,9 +68,12 @@ async function main() {
   const worldTopo = require('world-atlas/countries-110m.json');
   const usTopo = require('us-atlas/states-albers-10m.json');
 
+  // world-atlas ids are zero-padded strings ("076"); country-continents.json keys are
+  // unpadded ("76"). Normalize via Number(...) so the continent lookup below matches.
+  const cid = (f) => String(Number(f.id));
   const countries = feature(worldTopo, worldTopo.objects.countries).features
     // Antarctica is a giant distracting slab on a kid coloring page — drop it.
-    .filter((f) => f.id !== '010' && f.properties?.name !== 'Antarctica');
+    .filter((f) => cid(f) !== '10' && f.properties?.name !== 'Antarctica');
   const states = feature(usTopo, usTopo.objects.states).features;
 
   const CONTINENTS = [
@@ -96,7 +99,7 @@ async function main() {
 
   // Continents — same projection, fit to just that continent's countries.
   for (const c of CONTINENTS) {
-    const subset = countries.filter((f) => continents[f.id] === c.key);
+    const subset = countries.filter((f) => continents[cid(f)] === c.key);
     if (!subset.length) {
       console.log(`  ! ${c.name}: no countries matched`);
       continue;

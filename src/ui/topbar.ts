@@ -13,9 +13,13 @@ import {
   freeBackground,
   hideSelection,
   showAll,
+  copySelection,
+  pasteSelection,
+  hasClipboard,
 } from '../arrange';
 import { setActiveTool } from '../tools';
 import { saveProject, openProjectFile, exportPNG, exportSVG } from '../scene/serialize';
+import { confirmKid } from './dialogs';
 
 function on(id: string, handler: () => void): void {
   document.getElementById(id)?.addEventListener('click', handler);
@@ -56,6 +60,7 @@ export function wireTopbar(): void {
   on('toBack', sendToBack);
   on('group', groupSelection);
   on('ungroup', ungroupSelection);
+  on('copy', copySelection);
 
   on('save', saveProject);
   on('png', exportPNG);
@@ -80,6 +85,10 @@ export function wireTopbar(): void {
   });
 
   on('paste', async () => {
+    if (hasClipboard()) {
+      pasteSelection(); // shapes you copied in-app take priority over the OS clipboard
+      return;
+    }
     try {
       const items = await navigator.clipboard.read();
       for (const it of items) {
@@ -106,8 +115,14 @@ export function wireTopbar(): void {
     }
   });
 
-  on('clear', () => {
-    if (confirm('Start a brand new picture?')) {
+  on('clear', async () => {
+    const ok = await confirmKid({
+      title: 'Start a brand new picture?',
+      text: "Everything on the paper will be cleared.",
+      confirm: 'Yes, fresh paper',
+      cancel: 'Keep drawing',
+    });
+    if (ok) {
       pushHistory();
       contentLayer.removeChildren();
       clearSelection();
